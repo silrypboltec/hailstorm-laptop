@@ -1,0 +1,8 @@
+configuration {
+  font: "DejaVu Sans Mono 12";
+  show-icons: true;
+  location: 0;
+  fullscreen: false;
+}
+
+@theme "squared-loji"

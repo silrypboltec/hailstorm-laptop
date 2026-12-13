@@ -1,0 +1,36 @@
+{ inputs, pkgs, ... }:
+{
+  programs = {
+    firefox.enable = true;
+    git.enable = true;
+    less.enable = true;
+    fzf.fuzzyCompletion = true;
+
+    thunar = {
+      enable = true;
+      plugins = with pkgs.xfce; [
+        thunar-media-tags-plugin
+        thunar-archive-plugin
+      ];
+    };
+
+    steam = {
+      enable = true;
+      remotePlay.openFirewall = true;
+      dedicatedServer.openFirewall = true;
+      localNetworkGameTransfers.openFirewall = true;
+      extraCompatPackages = [ pkgs.proton-ge-bin ];
+    };
+
+    spicetify = {
+      enable = true;
+      theme = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system}.themes.nightlight;
+    };
+
+    dank-material-shell = {
+      enable = true;
+      quickshell.package = pkgs.unstable.quickshell;
+      dgop.package = inputs.dgop.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    };
+  };
+}

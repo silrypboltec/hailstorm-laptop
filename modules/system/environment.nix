@@ -1,0 +1,72 @@
+{ inputs, pkgs, ... }:
+let
+  system = pkgs.stdenv.hostPlatform.system;
+  emacs-wayland = pkgs.writeShellScriptBin "emacs-wayland" ''
+    exec ${pkgs.emacs.override { withPgtk = true; }}/bin/emacs "$@"
+  '';
+  emacs-x11 = pkgs.writeShellScriptBin "emacs-x11" ''
+    exec ${pkgs.emacs}/bin/emacs "$@"
+  '';
+in
+{
+  environment.sessionVariables.PATH = "/run/current-system/sw/bin:/run/wrappers/bin:$PATH";
+
+  environment.variables = {
+    EDITOR = "nixmacs-wayland";
+    VISUAL = "nixmacs-wayland";
+    PAGER = "less";
+    TERMINAL = "kitty";
+  };
+
+  environment.systemPackages = [
+    emacs-wayland
+    emacs-x11
+    inputs.nix-alien.packages.${system}.default
+    inputs.nix-search-tv.packages.${system}.default
+  ]
+  ++ (with pkgs; [
+    fishPlugins.autopair
+    fishPlugins.foreign-env
+    os-prober
+    nickel
+    wget
+    irssi
+    home-manager
+    osuLazerLatest
+    epdfinfoPkg
+    libelf
+    gnumake
+    gcc
+  ]);
+
+  xdg.mime = {
+    enable = true;
+    defaultApplications =
+      let
+        set =
+          app: types:
+          builtins.listToAttrs (
+            map (t: {
+              name = t;
+              value = app;
+            }) types
+          );
+      in
+      set "feh.desktop" [
+        "image/png"
+        "image/jpeg"
+        "image/jpg"
+        "image/webp"
+      ]
+      // set "mpv.desktop" [
+        "video/mp4"
+        "video/webm"
+        "video/mkv"
+        "video/mov"
+      ]
+      // {
+        "application/pdf" = "zathura.desktop";
+        "inode/directory" = "thunar.desktop";
+      };
+  };
+}
