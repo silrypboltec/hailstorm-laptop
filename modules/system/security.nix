@@ -1,5 +1,6 @@
 { lib, pkgs, ... }:
 {
+  /*
   sops = {
     defaultSopsFile = ../../files/secrets/secrets.yaml;
     age.sshKeyPaths = [
@@ -47,6 +48,7 @@
       '';
     };
   };
+  */
   security = {
     doas = {
       enable = true;
