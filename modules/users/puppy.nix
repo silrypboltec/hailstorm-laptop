@@ -109,6 +109,7 @@ in
       keepassxc
 
       # --- Dev: general ---
+      unstable.electron
       unstable.bun
       unstable.nodejs
       pnpm
