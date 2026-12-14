@@ -5,7 +5,6 @@
   ...
 }:
 let
-  jona = inputs.jonabron.packages.${pkgs.stdenv.hostPlatform.system};
   audioPackages = with pkgs; [
     alsa-utils
     pulseaudioFull
@@ -71,7 +70,10 @@ in
   users.users.grok = {
     isNormalUser = true;
     shell = pkgs.bash;
-    description = "grok";
+    home = "/grok";
+    homeMode = "700";
+    hashedPassword = "!";
+    description = "Grok Bot User";
     extraGroups = [
       "networkmanager"
       "wheel"
@@ -81,7 +83,6 @@ in
       "docker"
       "libvirtd"
       "bot"
-      config.services.kubo.group
     ];
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFQ82oCxS/oLiF5Wor/ob5LuPi3e1BTwP84zZHdlCGS8 grokbot@box"

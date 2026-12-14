@@ -1,1 +1,3 @@
 .claude
+.sops.yaml
+files/secrets

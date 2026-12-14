@@ -19,7 +19,7 @@ in
 {
   users.users.puppy = {
     isNormalUser = true;
-    shell = pkgs.fish; # or pkgs.zsh
+    shell = pkgs.fish;
     description = "puppy";
     extraGroups = [
       "networkmanager"
@@ -70,6 +70,8 @@ in
       alsa-utils
       pulseaudioFull
       pavucontrol
+      sops
+      age
       # Alternative programs
       eza
       bat

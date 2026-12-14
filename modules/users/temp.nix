@@ -1,0 +1,81 @@
+{
+  config,
+  inputs,
+  pkgs,
+  ...
+}:
+let
+  audioPackages = with pkgs; [
+    alsa-utils
+    pulseaudioFull
+    unstable.ffmpeg-full
+    playerctl
+    wireplumber
+  ];
+  shellPackages = with pkgs; [
+    cached-nix-shell
+    dialog
+    chafa
+    zellij
+    tree
+    eza
+    bat
+    zoxide
+    jq
+    fd
+    rsync
+    progress
+    coreutils-full
+  ];
+  diskAndArchiverPackages = with pkgs; [
+    zip
+    p7zip
+    unzip
+    unrar
+    hfsprogs
+    ntfs3g
+    cryptsetup
+    testdisk
+    encfs
+    parted
+    pciutils
+    usbutils
+  ];
+  networkingPackages = with pkgs; [
+    websocat
+    openssl
+  ];
+in
+{
+  users.users.grok = {
+    isNormalUser = true;
+    shell = pkgs.zsh;
+    home = "/home/temp";
+    homeMode = "777";
+    description = "Temporary Usage User";
+    extraGroups = [
+      "networkmanager"
+      "dialout"
+      "plugdev"
+      "guixbuild"
+      "libvirtd"
+    ];
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFQ82oCxS/oLiF5Wor/ob5LuPi3e1BTwP84zZHdlCGS8 grokbot@box"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBhuavze3xppz+zchYJPjBNNc/Lq9bR5e2r4mbATWaSG iPhone 14"
+    ];
+    packages = with pkgs; [
+      gum
+      dragon-drop
+      appimage-run
+      unstable.claude-code
+      mpv
+    ]
+    ++ xorgPackages
+    ++ waylandPackages
+    ++ diskAndArchiverPackages
+    ++ shellPackages
+    ++ audioPackages
+    ++ networkingPackages;
+  };
+}
