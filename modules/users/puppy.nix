@@ -202,7 +202,7 @@ in
       obs-studio
       gpu-screen-recorder
       unstable.ffmpeg-full
-      yt-dlp
+      unstable.yt-dlp
       imagemagick
       imv
       feh
