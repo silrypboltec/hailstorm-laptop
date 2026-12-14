@@ -86,16 +86,21 @@
         }
         {
           users = [ "puppy" ];
+          runAs = "grok";
           commands = [
             {
               command = "ALL";
-              runAs = "grok";
               options = [ "NOPASSWD" ];
             }
           ];
         }
       ];
     };
+  };
+  # Lets root (doas/rebuild) use the puppy-owned repo without "dubious ownership" errors.
+  programs.git = {
+    enable = true;
+    config.safe.directory = "/etc/nixos";
   };
   programs = {
     gnupg = {

@@ -27,6 +27,26 @@ let
     progress
     coreutils-full
   ];
+  xorgPackages = with pkgs; [
+    xorg.xrandr
+    xorg.xprop
+    xorg.xwininfo
+    xorg.xkbutils
+    xclip
+    xdotool
+    cliphist
+    brightnessctl
+  ];
+  waylandPackages = with pkgs; [
+    wtype
+    wl-clipboard
+    wlr-randr
+    xwayland
+    xwayland-satellite
+    xdg-desktop-portal
+    xdg-desktop-portal-gtk
+    xdg-desktop-portal-wlr
+  ];
   diskAndArchiverPackages = with pkgs; [
     zip
     p7zip
@@ -47,7 +67,7 @@ let
   ];
 in
 {
-  users.users.grok = {
+  users.users.temp = {
     isNormalUser = true;
     shell = pkgs.zsh;
     home = "/home/temp";

@@ -1,6 +1,9 @@
 # Display manager, Wayland compositors and X11 window managers.
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
+  # GNOME and Plasma both set this; pick one.
+  programs.ssh.askPassword = lib.mkForce "${pkgs.seahorse}/libexec/seahorse/ssh-askpass";
+
   programs = {
     mango.enable = true;
     naitre.enable = true;
