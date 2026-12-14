@@ -64,7 +64,6 @@
           groups = [ "bot" ];
           noPass = true;
           keepEnv = true;
-          persist = true;
         }
         {
           users = [ "puppy" ];
