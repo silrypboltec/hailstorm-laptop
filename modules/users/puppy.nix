@@ -56,6 +56,7 @@ in
       chafa
       dragon-drop
       cached-nix-shell
+      unstable.powershell
       charm-freeze
       translate-shell
       progress
