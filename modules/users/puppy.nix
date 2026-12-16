@@ -47,6 +47,7 @@ in
       jona.akuma
       jona.bmical
       jona.eromedownloader
+      jona.shijima
       pythonWrapped
       (pkgs.pass.withExtensions (exts: with exts; [ pass-import ]))
     ]
