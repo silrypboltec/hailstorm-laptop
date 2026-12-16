@@ -44,6 +44,9 @@ in
       jona.lookinglass
       jona.walletinfo
       jona.urbit-sigil
+      jona.akuma
+      jona.bmical
+      jona.eromedownloader
       pythonWrapped
       (pkgs.pass.withExtensions (exts: with exts; [ pass-import ]))
     ]
