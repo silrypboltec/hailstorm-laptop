@@ -131,6 +131,8 @@ in
       "waybar.sh"
       "wineOsuSetup.sh"
       "wineThirtytwoSetup.sh"
+      "opac.sh"
+      "vepape.sh"
     ]
     // link ".scripts" scripts [
       "ncdu.nix"
