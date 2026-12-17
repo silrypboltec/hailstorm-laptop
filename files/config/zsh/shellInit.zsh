@@ -123,3 +123,5 @@ eval "$(zoxide init zsh)"
 # Remove Aliases
 unalias -m 9
 unalias -m grep
+
+eval "$(direnv hook zsh)"

@@ -1,6 +1,15 @@
 { inputs, pkgs, ... }:
 {
   programs = {
+    direnv = {
+      enable = true;
+      package = pkgs.unstable.direnv;
+      loadInNixShell = true;
+      nix-direnv = {
+        enable = true;
+        package = pkgs.unstable.nix-direnv;
+      };
+    };
     firefox.enable = true;
     git.enable = true;
     less.enable = true;

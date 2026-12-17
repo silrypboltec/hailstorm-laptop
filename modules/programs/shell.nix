@@ -27,6 +27,7 @@
     promptInit = ''
       PS1="\h:\w \u\$ "
     '';
+    shellInit = "eval \"$(direnv hook bash)\"";
     shellAliases = {
       q = "exit";
       l = "ls $@";

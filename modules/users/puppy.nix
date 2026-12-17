@@ -171,6 +171,7 @@ in
       unstable.librepods
       microsoft-edge
       librewolf-bin # for I2P
+      localsend
       tor-browser # for Tor
       mullvad
       qbittorrent
