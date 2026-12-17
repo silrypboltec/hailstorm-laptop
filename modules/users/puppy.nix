@@ -276,6 +276,15 @@ in
       ryubing # Switch emulator (ryujinx fork)
       skyemu # Game Boy Advance emulator
       prismlauncher # Minecraft
+
+      # --- Arcan ---
+      pipeworld
+      pipeworld-wrapped
+      arcan
+      arcan-all-wrapped
+      xarcan
+      cat9
+      cat9-wrapped
     ]);
   };
 }
