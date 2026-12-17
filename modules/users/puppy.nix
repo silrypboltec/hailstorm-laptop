@@ -185,6 +185,7 @@ in
       texliveFull
       gnome-shell-extensions
       xfce.thunar
+      kdePackages.dolphin
       xfce.tumbler
       gnome-font-viewer
       fontforge-gtk

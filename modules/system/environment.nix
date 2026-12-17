@@ -66,7 +66,9 @@ in
       ]
       // {
         "application/pdf" = "zathura.desktop";
-        "inode/directory" = "thunar.desktop";
+        "inode/directory" = "org.kde.dolphin.desktop";
+        "application/x-gnome-saved-search" = "org.kde.dolphin.desktop";
+        # "inode/directory" = "thunar.desktop";
       };
   };
 }
