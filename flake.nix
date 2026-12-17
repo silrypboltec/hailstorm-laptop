@@ -32,7 +32,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     naitre = {
-      url = "github:silrypboltec/NaitreHUD?ref=beta";
+      url = "github:silrypboltec/NaitreHUD";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia = {
