@@ -39,7 +39,7 @@
   };
 
   wayland.windowManager.mango = {
-    enable = true;
+    enable = false;
     settings = builtins.readFile ../../files/config/mango/config.conf;
     # Same autostart as the config above; no shebang needed here.
     autostart_sh = ''

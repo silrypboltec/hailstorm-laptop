@@ -36,10 +36,25 @@
       theme = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system}.themes.nightlight;
     };
 
-    dank-material-shell = {
+    # dux-files = {
+    #   enable = true;
+    #   package = pkgs.unstable.dux-files;
+    #   portal = {
+    #     enable = true;
+    #   };
+    #   systemd = {
+    #     enable = true;
+    #   };
+    # };
+    dux-shell = {
       enable = true;
-      quickshell.package = pkgs.unstable.quickshell;
-      dgop.package = inputs.dgop.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      systemd = {
+        enable = true;
+      };
+      package = pkgs.unstable.dux-shell;
+      quickshell = {
+        package = pkgs.unstable.quickshell;
+      };
     };
   };
 }

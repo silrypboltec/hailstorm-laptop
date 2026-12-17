@@ -32,19 +32,22 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     naitre = {
-      url = "github:librepup/NaitreHUD";
+      url = "github:silrypboltec/NaitreHUD?ref=beta";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia = {
-      url = "github:librepup/noctalia-shell";
+      url = "github:silrypboltec/noctalia-shell";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     dms = {
-      url = "github:AvengeMedia/DankMaterialShell/stable";
+      url = "github:duxlabs-dev/dux-shell";
+    };
+    dms-plugin-registry = {
+      url = "github:duxlabs-dev/dux-plugin-registry";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     dgop = {
-      url = "github:AvengeMedia/dgop";
+      url = "github:duxlabs-dev/dux-gop";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     vicinae.url = "github:vicinaehq/vicinae";
@@ -64,7 +67,7 @@
 
     # Editors
     nixmacs = {
-      url = "github:librepup/NixMacs";
+      url = "github:silrypboltec/NixMacs";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
@@ -83,6 +86,28 @@
         modules = [
           ./hardware-configuration.nix
           ./modules
+          ({ lib, ... }: {
+            # unstable's module needs newer lib (teams.duxlabs) and the meta.teams option.
+            options.meta.teams = lib.mkOption {
+              type = lib.types.listOf lib.types.raw;
+              default = [ ];
+              internal = true;
+            };
+
+            disabledModules = [
+              "services/networking/mullvad-vpn.nix"
+            ];
+
+            imports = [
+              (inputs.nixpkgs-unstable + "/nixos/modules/services/networking/mullvad-vpn.nix")
+              (
+                { config, lib, pkgs, utils, ... }@args:
+                import (inputs.nixpkgs-unstable + "/nixos/modules/programs/wayland/dux-shell.nix") (
+                  args // { lib = args.lib.extend (_: prev: { teams = prev.teams // { duxlabs = { }; }; }); }
+                )
+              )
+            ];
+          })
         ];
       };
 

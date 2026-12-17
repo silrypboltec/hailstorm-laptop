@@ -1,5 +1,5 @@
 # Overlay networks. Only Tor is enabled, and it does not start at boot (`torstart` alias).
-{ lib, ... }:
+{ pkgs, inputs, lib, ... }:
 let
   originalPeers = [
     "tls://n.ygg.yt:443"
@@ -103,6 +103,14 @@ in
           "POST"
         ];
       };
+    };
+  };
+  services.mullvad-vpn = {
+    enable = false;
+    package = pkgs.unstable.mullvad;
+    gui = {
+      enable = true;
+      package = pkgs.unstable.mullvad-vpn;
     };
   };
 }

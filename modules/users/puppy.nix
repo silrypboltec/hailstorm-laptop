@@ -219,6 +219,10 @@ in
       mpvpaper
 
       # --- Wayland / X11 desktop tooling ---
+      unstable.dux-files
+      unstable.dux-search
+      unstable.dux-calendar
+      unstable.dux-gop
       unstable.quickshell
       waybar
       swaybg
