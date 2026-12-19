@@ -7,6 +7,8 @@ let
   emacs-x11 = pkgs.writeShellScriptBin "emacs-x11" ''
     exec ${pkgs.emacs}/bin/emacs "$@"
   '';
+  kwriteconfig = "${pkgs.unstable.kdePackages.kconfig}/bin/kwriteconfig6";
+  dolphin = pkgs.unstable.kdePackages.dolphin;
 in
 {
   environment.sessionVariables.PATH = "/run/current-system/sw/bin:/run/wrappers/bin:$PATH";
@@ -23,6 +25,19 @@ in
     emacs-x11
     inputs.nix-alien.packages.${system}.default
     inputs.nix-search-tv.packages.${system}.default
+    pkgs.unstable.kdePackages.dolphin-plugins
+    pkgs.unstable.kdePackages.ffmpegthumbs
+    pkgs.unstable.kdePackages.kconfig
+    pkgs.unstable.kdePackages.qt5compat
+    (pkgs.writeShellScriptBin "dolphin" ''
+      ${kwriteconfig} \
+        --file kdeglobals \
+        --group General \
+        --key ColorScheme \
+        'Dank Shell (matugen) Dark'
+
+      exec ${dolphin}/bin/dolphin --new-window "$@"
+    '')
   ]
   ++ (with pkgs; [
     fishPlugins.autopair

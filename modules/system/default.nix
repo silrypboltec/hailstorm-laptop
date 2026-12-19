@@ -11,5 +11,6 @@
     ./security.nix
     ./nix.nix
     ./environment.nix
+    ./bluetooth.nix
   ];
 }

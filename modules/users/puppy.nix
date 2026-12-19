@@ -130,7 +130,7 @@ in
       nix-prefetch-scripts
       gh
       grok-cli-custom
-      tgpt
+      unstable.tgpt
       unstable.claude-code
       unstable.code-cursor
       opencode
@@ -160,7 +160,7 @@ in
       bubblewrap
 
       # --- Security / pentest ---
-      metasploit
+      # metasploit
       wpscan
       hashcat
       sqlmap
@@ -176,8 +176,8 @@ in
       mullvad
       qbittorrent
       discord
-      vesktop
-      element-desktop
+      # vesktop
+      # element-desktop
       signal-desktop-bin
       telegram-desktop
       libreoffice
@@ -185,7 +185,6 @@ in
       texliveFull
       gnome-shell-extensions
       xfce.thunar
-      kdePackages.dolphin
       xfce.tumbler
       gnome-font-viewer
       fontforge-gtk
@@ -198,15 +197,14 @@ in
       kdePackages.isoimagewriter
       kdePackages.partitionmanager
       kdePackages.ksystemlog
-      kdePackages.qt5compat
 
       # --- Media ---
       spotify
       cmus
       kew # terminal music player with cover preview
-      strawberry
+      # strawberry
       picard # mp3 tagging
-      ardour
+      # ardour
       kdePackages.kdenlive
       obs-studio
       gpu-screen-recorder

@@ -1,8 +1,27 @@
 # Display manager, Wayland compositors and X11 window managers.
 { lib, pkgs, ... }:
 {
+  # shortcut: halley's module sets an option only in newer nixpkgs; declared as a no-op on 25.11, drop once nixpkgs is bumped.
+  imports = [
+    {
+      options.systemd.user.services = lib.mkOption {
+        type = lib.types.attrsOf (
+          lib.types.submodule {
+            options.enableDefaultPath = lib.mkOption {
+              type = lib.types.bool;
+              default = true;
+            };
+          }
+        );
+      };
+    }
+  ];
+
   programs = {
     naitre = {
+      enable = true;
+    };
+    halley = {
       enable = true;
     };
     niri = {
@@ -18,7 +37,6 @@
       askPassword = lib.mkForce "${pkgs.seahorse}/libexec/seahorse/ssh-askpass";
     };
   };
-
   services = {
     desktopManager = {
       gnome = {
@@ -36,7 +54,6 @@
       defaultSession = "naitre"; # alternative: "niri"
     };
   };
-
   services.xserver = {
     enable = true;
     xkb = {

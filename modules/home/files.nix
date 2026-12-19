@@ -133,6 +133,7 @@ in
       "wineThirtytwoSetup.sh"
       "opac.sh"
       "vepape.sh"
+      "imagePreviewInTheTerminal.sh"
     ]
     // link ".scripts" scripts [
       "ncdu.nix"

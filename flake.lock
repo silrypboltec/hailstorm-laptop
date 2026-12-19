@@ -423,6 +423,26 @@
         "type": "gitlab"
       }
     },
+    "halley": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796586393,
+        "narHash": "sha256-qOlhRYovTw/mRPGnVPp26ZGH0bjM6F+WZ47WUoGYYlQ=",
+        "owner": "saltnpepper97",
+        "repo": "halley",
+        "rev": "d73584c2a0a3df0f409c9c959030cf6a422dd233",
+        "type": "github"
+      },
+      "original": {
+        "owner": "saltnpepper97",
+        "repo": "halley",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -911,6 +931,7 @@
         "dgop": "dgop",
         "dms": "dms",
         "dms-plugin-registry": "dms-plugin-registry",
+        "halley": "halley",
         "home-manager": "home-manager",
         "jonabron": "jonabron",
         "mango": "mango",
