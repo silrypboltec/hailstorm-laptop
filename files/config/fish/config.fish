@@ -5,6 +5,7 @@ set -gx NIXPKGS_ALLOW_INSECURE 1
 set -gx OLLAMA_MODELS /mnt/AI/ollama/models
 set -gx OLLAMA_API_KEY ollama-local
 set -g direnv_fish_mode disable_arrow
+set -gx NODE_PATH ~/.npm-packages/lib/node_modules
 # set -gx OLLAMA_CONTEXT_LENGTH 262144
 
 set -g fish_pager_color_selected_background --background=#B22323
@@ -83,31 +84,11 @@ function fish_prompt
     echo -n ': '
 end
 
-if test "$USER" != root; and functions -q fenv
-    for profile in \
-        $HOME/.config/guix/current \
-        $HOME/.guix-profile \
-        /var/guix/profiles/per-user/puppy/guix-profile
-        if test -f $profile/etc/profile
-            fenv "GUIX_PROFILE='$profile'; . '$profile/etc/profile'" 2>/dev/null
-        end
-    end
-end
-
 fish_add_path -g ~/.npm-packages/bin
-set -gx NODE_PATH ~/.npm-packages/lib/node_modules
 
 status is-interactive; or return
 
 bind \cw backward-kill-word
-
-for dir in $HOME/.shell-autoload-functions/funcs $HOME/.scripts/shell
-    if test -d $dir
-        for script in $dir/*.fish
-            test -f $script; and source $script
-        end
-    end
-end
 
 if type -q zoxide
     zoxide init fish --cmd cd | source
@@ -288,10 +269,18 @@ function distro
     cat /etc/*-release | grep 'PRETTY_NAME' | cut -c 13- | sed 's/"//g'
 end
 
-function deToSv; trans de:sv "$argv"; end
-function enToSv; trans en:sv "$argv"; end
-function svToDe; trans sv:de "$argv"; end
-function svToEn; trans sv:en "$argv"; end
+function deToSv
+    trans de:sv "$argv"
+end
+function enToSv
+    trans en:sv "$argv"
+end
+function svToDe
+    trans sv:de "$argv"
+end
+function svToEn
+    trans sv:en "$argv"
+end
 
 function cargorun
     env RUSTFLAGS='-Awarnings' cargo run $argv
@@ -547,6 +536,20 @@ function ec
             end
         end
     end
+end
+
+function guix
+    if test "$USER" != root; and functions -q fenv
+        for profile in \
+            $HOME/.config/guix/current \
+            $HOME/.guix-profile \
+            /var/guix/profiles/per-user/puppy/guix-profile
+            if test -f $profile/etc/profile
+                fenv "GUIX_PROFILE='$profile'; . '$profile/etc/profile'" 2>/dev/null
+            end
+        end
+    end
+    command guix $argv
 end
 
 direnv hook fish | source
