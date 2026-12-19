@@ -12,5 +12,6 @@
     ./nix.nix
     ./environment.nix
     ./bluetooth.nix
+    ./ram.nix
   ];
 }
