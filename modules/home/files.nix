@@ -134,6 +134,7 @@ in
       "opac.sh"
       "vepape.sh"
       "imagePreviewInTheTerminal.sh"
+      "askai.sh"
     ]
     // link ".scripts" scripts [
       "ncdu.nix"

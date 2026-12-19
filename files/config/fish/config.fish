@@ -1,21 +1,87 @@
+set -U fish_greeting
 set -e EMACSLOADPATH
-
 set -gx NIXPKGS_ALLOW_UNFREE 1
 set -gx NIXPKGS_ALLOW_INSECURE 1
 set -gx OLLAMA_MODELS /mnt/AI/ollama/models
 set -gx OLLAMA_API_KEY ollama-local
+set -g direnv_fish_mode disable_arrow
 # set -gx OLLAMA_CONTEXT_LENGTH 262144
 
-# function _up_accept_or_search
-#     if commandline --search-mode; or test -z (commandline)
-#         up-or-search
-#     else
-#         commandline -f history-prefix-search-backward
-#     end
-# end
-# function fish_user_key_bindings
-#     bind up _up_accept_or_search
-# end
+set -g fish_pager_color_selected_background --background=#B22323
+set -g fish_pager_color_prefix --foreground=#FFFFFF
+set -g fish_pager_color_completion --foreground=#FFFFFF
+set -g fish_pager_color_description --foreground=#B22323
+set -g fish_color_quote "#C3636C"
+set -g fish_color_end "#ffff33"
+set -g fish_color_error "#999999"
+set -g fish_color_autosuggestion "#999999"
+set -g fish_color_selection "#ffffff" --background=#B22323
+
+function fish_clipboard_copy
+    set -l data (commandline --current-selection)
+    if test -z "$data"
+        set data (commandline)
+    end
+    if type -q wl-copy
+        printf '%s' "$data" | wl-copy </dev/null >/dev/null 2>&1 &
+        disown
+    else if type -q xclip
+        printf '%s' "$data" | xclip -selection clipboard </dev/null >/dev/null 2>&1 &
+        disown
+    else if type -q xsel
+        printf '%s' "$data" | xsel --clipboard --input </dev/null >/dev/null 2>&1 &
+        disown
+    end
+end
+
+function fish_user_key_bindings
+    bind ctrl-space -m selecting begin-selection repaint-mode
+
+    bind -M selecting left backward-char
+    bind -M selecting right forward-char
+    bind -M selecting up up-or-search
+    bind -M selecting down down-or-search
+    bind -M selecting ctrl-left backward-word
+    bind -M selecting ctrl-right forward-word
+    bind -M selecting home beginning-of-line
+    bind -M selecting end end-of-line
+
+    bind -M selecting ctrl-space -m selection_frozen repaint-mode
+
+    bind -M selecting alt-w fish_clipboard_copy end-selection -m default repaint-mode
+    bind -M selection_frozen alt-w fish_clipboard_copy end-selection -m default repaint-mode
+    bind -M selection_frozen ctrl-c fish_clipboard_copy end-selection -m default repaint-mode
+
+    bind -M selection_frozen ctrl-space end-selection -m default repaint-mode
+    bind -M selecting escape end-selection -m default repaint-mode
+    bind -M selection_frozen escape end-selection -m default repaint-mode
+end
+
+function fish_prompt
+    set -l pwd_display (prompt_pwd | string replace -r '^~/?' ':')
+    set -l badges
+    set -q fish_private_mode; and set -a badges '󰣯'
+    if set -q IN_NIX_SHELL
+        set -a badges ''
+    else if set -q GUIX_ENVIRONMENT
+        set -a badges ''
+    else
+        set -a badges ''
+    end
+    fish_is_root_user; and set -a badges ''
+    set_color --bold
+    echo -n '['
+    set_color normal
+    echo -n (string join ':' -- $badges)
+    set_color --bold
+    echo -n ']['
+    set_color normal
+    echo -n "$pwd_display"
+    set_color --bold
+    echo -n ']'
+    set_color normal
+    echo -n ': '
+end
 
 if test "$USER" != root; and functions -q fenv
     for profile in \
@@ -32,8 +98,6 @@ fish_add_path -g ~/.npm-packages/bin
 set -gx NODE_PATH ~/.npm-packages/lib/node_modules
 
 status is-interactive; or return
-
-set -g fish_greeting ''
 
 bind \cw backward-kill-word
 
@@ -56,7 +120,8 @@ alias la 'eza --icons -l -r -A -T -L=1'
 alias ll 'eza --icons -a'
 alias tree 'eza --icons -T -L=1000'
 alias cls clear
-
+alias ask '$HOME/.scripts/askai.sh'
+alias chafa '$HOME/.scripts/imagePreviewInTheTerminal.sh'
 alias home-rebuild 'home-manager switch --flake /etc/nixos#puppy'
 alias home-garbage "home-manager expire-generations '-1 days'"
 alias rebuild-unsafe 'doas nixos-rebuild switch --option sandbox false --flake /etc/nixos#snowflake'
@@ -79,18 +144,12 @@ alias pef pfetch
 alias of onefetch
 alias grokfetch 'fastfetch --logo-width 40 --logo-height 20 --logo-padding-left 0 --logo-padding-right 0 --logo ~/.config/fastfetch/images/grokfetch.png'
 alias lsbOsRelease 'lsb_release -sd'
-
 alias e 'nixmacs -nw'
 alias vim 'nixmacs -nw'
-
 alias ripgrep rg
 alias fireswitch "nix-shell -p firefox --run 'firefox -no-remote -ProfileManager'"
-alias ask 'tgpt --provider pollinations'
-alias mp3 "yt-dlp -x --audio-format mp3 -o '%(uploader)s - %(title)s'"
-
 alias tarShow 'tar tvf'
 alias tarUnzip 'tar xvf'
-
 alias gamingmode 'gamemoderun mangohud'
 alias gamingmodeDevour 'devour gamemoderun mangohud'
 alias animescript '$HOME/.scripts/animescript.sh'
@@ -148,9 +207,15 @@ alias ml '$HOME/.scripts/modellist.sh'
 alias v 'unshare -n --map-current-user vlc --loop --repeat'
 alias haskellCompile 'ghc -o Program Main.hs'
 
-function ol; command ls $argv; end
-function ols; command ls $argv; end
-function ola; command ls -r -A $argv; end
+function ol
+    command ls $argv
+end
+function ols
+    command ls $argv
+end
+function ola
+    command ls -r -A $argv
+end
 
 function g
     if test "$argv[1]" = s
@@ -196,10 +261,18 @@ function home-generations
 end
 
 function mp4
+    yt-dlp -f "bv*+ba/best" --quiet --progress --merge-output-format mp4 --user-agent "Mozilla/5.0" --retries 20 -o "%(title)s.%(ext)s" --cookies-from-browser firefox $argv
+end
+function mp41
+    yt-dlp -f "bv*+ba/best" --quiet --progress --merge-output-format mp4 --user-agent "Mozilla/5.0" --retries 20 -o "%(title)s.%(ext)s" --cookies-from-browser firefox $argv
+end
+function mp42
+    yt-dlp -S vcodec:h264,res,acodec:aac -o "%(title)s.%(ext)s" $argv
+end
+function mp43
     yt-dlp --quiet --progress -f 'bestvideo+bestaudio' -o '%(title)s.%(ext)s' $argv
 end
-
-function mp4fallback
+function mp44
     yt-dlp -f "bv*+ba/best" --quiet --progress --merge-output-format mp4 --user-agent "Mozilla/5.0" --retries 20 -o "%(title)s.%(ext)s" $argv
 end
 
@@ -304,13 +377,24 @@ function bat
     command bat --style full --theme=TwoDark --pager=less --paging=auto --wrap=auto $argv
 end
 
-function aud
+function mpv
+    command mpv --volume=0 \
+        --loop-playlist=inf \
+        --mute=yes \
+        $argv
+end
+
+function mp3
     set -l input_conf (mktemp)
-    printf '%s\n' 'UP add volume 5' 'DOWN add volume -5' > $input_conf
+    printf '%s\n' 'UP add volume 5' 'DOWN add volume -5'  > $input_conf
 
     command mpv --input-conf=$input_conf \
-        --no-config --volume=50 --force-window=no \
-        --audio-display=no --no-video $argv
+        --no-config \
+        --volume=25 \
+        --force-window=no \
+        --loop-playlist=inf \
+        --audio-display=no \
+        --no-video $argv
 
     set -l status_code $status
     rm -f $input_conf
@@ -465,32 +549,4 @@ function ec
     end
 end
 
-function fish_prompt
-    set -l cwd (string replace -r -- "^$HOME" '~' $PWD)
-    set -l root_marker ''
-    test "$USER" = root; and set root_marker ''
-
-    set -l icon ''
-    set -l env_name ''
-    if test -n "$IN_NIX_SHELL"
-        set icon ''
-        set env_name nix-shell
-    else if test -n "$GUIX_ENVIRONMENT"
-        set icon ''
-        set env_name guix-shell
-    end
-
-    if test -n "$env_name"
-        echo -n "($icon/$root_marker) ($env_name) ($cwd)"
-        echo
-        echo -n '-> '
-    else if test "$USER" = root
-        echo -n "($root_marker) ($cwd)"
-        echo
-        echo -n "~> "
-    else
-        echo -n "($icon) ($cwd)"
-        echo
-        echo -n "~> "
-    end
-end
+direnv hook fish | source
