@@ -54,8 +54,27 @@ in
 {
   services.tor = {
     enable = true;
-    client.enable = true;
-    torsocks.enable = true;
+    client = {
+      enable = true;
+      transparentProxy = {
+        enable = true;
+      };
+      dns = {
+        enable = true;
+      };
+    };
+    torsocks = {
+      enable = true;
+    };
+    settings = {
+      HardwareAccel = 1;
+      AvoidDiskWrites = 1;
+      NumCPUs = 4;
+      CircuitBuildTimeout = 10;
+      LearnCircuitBuildTimeout = 0;
+      ExitNodes = "{ad},{al},{at},{ba},{be},{bg},{by},{ch},{cy},{cz},{de},{dk},{ee},{es},{fi},{fo},{fr},{gb},{gg},{gi},{gr},{hr},{hu},{ie},{im},{is},{it},{je},{li},{lt},{lu},{lv},{mc},{md},{me},{mk},{mt},{nl},{no},{pl},{pt},{ro},{rs},{ru},{se},{si},{sk},{sm},{ua},{va},{xk},{ca},{mx},{us}";
+      StrictNodes = 1;
+    };
   };
   # systemd.services.tor.wantedBy = lib.mkForce [ ];
 
