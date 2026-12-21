@@ -88,6 +88,7 @@ let
     kdePackages.kdenlive
     obs-studio
     gpu-screen-recorder
+    gpu-screen-recorder-gtk
     unstable.ffmpeg-full
     unstable.yt-dlp
     imagemagick
