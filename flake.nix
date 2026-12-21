@@ -36,7 +36,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     naitre = {
-      url = "github:silrypboltec/NaitreHUD";
+      url = "github:silrypboltec/NaitreHUD?ref=tenshi";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia = {
