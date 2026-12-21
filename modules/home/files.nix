@@ -147,6 +147,7 @@ in
       "naitreinfo.sh"
       "naitrewins.sh"
       "cord.sh"
+      "privterm.sh"
     ]
     // link ".scripts" scripts [
       "ncdu.nix"

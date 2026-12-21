@@ -187,9 +187,10 @@ alias ardour 'devour ardour8'
 alias ml '$HOME/.scripts/modellist.sh'
 alias v 'unshare -n --map-current-user vlc --loop --repeat'
 alias haskellCompile 'ghc -o Program Main.hs'
+alias unshell '$HOME/.scripts/unshell.sh'
 
 function claude
-    command claude --channels plugin:telegram@claude-plugins-official $argv
+    command claude --channels plugin:discord@claude-plugins-official $argv
 end
 
 function ol
