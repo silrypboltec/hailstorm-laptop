@@ -188,6 +188,10 @@ alias ml '$HOME/.scripts/modellist.sh'
 alias v 'unshare -n --map-current-user vlc --loop --repeat'
 alias haskellCompile 'ghc -o Program Main.hs'
 
+function claude
+    command claude --channels plugin:telegram@claude-plugins-official $argv
+end
+
 function ol
     command ls $argv
 end

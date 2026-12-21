@@ -138,14 +138,15 @@ let
     grimblast
     sway-contrib.grimshot
     hyprshot
-    hyprpicker
+    unstable.hyprpicker
+    unstable.wl-kbptr
     flameshot
     wf-recorder
     xwayland
     xwayland-satellite
-    xdg-desktop-portal
-    xdg-desktop-portal-gtk
-    xdg-desktop-portal-wlr
+    # xdg-desktop-portal
+    # xdg-desktop-portal-gtk
+    # xdg-desktop-portal-wlr
     xclip
     xdotool
     xorg.xrandr

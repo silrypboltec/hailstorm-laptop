@@ -54,36 +54,59 @@ in
     gcc
   ]);
 
-  xdg.mime = {
-    enable = true;
-    defaultApplications =
-      let
-        set =
-          app: types:
-          builtins.listToAttrs (
-            map (t: {
-              name = t;
-              value = app;
-            }) types
-          );
-      in
-      set "feh.desktop" [
-        "image/png"
-        "image/jpeg"
-        "image/jpg"
-        "image/webp"
-      ]
-      // set "mpv.desktop" [
-        "video/mp4"
-        "video/webm"
-        "video/mkv"
-        "video/mov"
-      ]
-      // {
-        "application/pdf" = "zathura.desktop";
-        "inode/directory" = "org.kde.dolphin.desktop";
-        "application/x-gnome-saved-search" = "org.kde.dolphin.desktop";
-        # "inode/directory" = "thunar.desktop";
+  xdg = {
+    portal = {
+      enable = true;
+      wlr = {
+        enable = true;
       };
+      extraPortals = with pkgs; [
+        xdg-desktop-portal-gtk
+      ];
+      config = {
+        common = {
+          default = [ "gtk" ];
+          "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
+          "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
+        };
+        naitre = {
+          default = [ "gtk" ];
+          "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
+          "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
+        };
+      };
+    };
+    mime = {
+      enable = true;
+      defaultApplications =
+        let
+          set =
+            app: types:
+            builtins.listToAttrs (
+              map (t: {
+                name = t;
+                value = app;
+              }) types
+            );
+        in
+        set "feh.desktop" [
+          "image/png"
+          "image/jpeg"
+          "image/jpg"
+          "image/webp"
+        ]
+        // set "mpv.desktop" [
+          "video/mp4"
+          "video/webm"
+          "video/mkv"
+          "video/mov"
+        ]
+        // {
+          "application/pdf" = "zathura.desktop";
+          "inode/directory" = "org.kde.dolphin.desktop";
+          "application/x-gnome-saved-search" = "org.kde.dolphin.desktop";
+          # "inode/directory" = "thunar.desktop";
+        };
+    };
   };
 }
