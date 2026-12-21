@@ -140,6 +140,7 @@ let
     hyprshot
     unstable.hyprpicker
     unstable.wl-kbptr
+    unstable.dmenu-wayland
     flameshot
     wf-recorder
     xwayland

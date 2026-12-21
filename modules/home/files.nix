@@ -102,6 +102,11 @@ in
       "guix_wp_01.png"
       "guix_wp_02.png"
     ]
+    # Emacs Functions
+    // link ".nixmacs/config" (files + "/emacs") [
+      "copy-region-to-wl-copy.el"
+      "uniq-lines.el"
+    ]
     # Shell functions, sourced by zsh (see files/config/zsh/shellInit.zsh)
     // link ".scripts/shell" scripts [
       "buildnix.sh"
@@ -135,6 +140,11 @@ in
       "vepape.sh"
       "imagePreviewInTheTerminal.sh"
       "askai.sh"
+      "dmenu.sh"
+      "screenrecord.sh"
+      "unshell.sh"
+      "naitreinfo.sh"
+      "naitrewins.sh"
     ]
     // link ".scripts" scripts [
       "ncdu.nix"
