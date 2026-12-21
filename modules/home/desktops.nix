@@ -9,7 +9,7 @@
           enable = true;
           # Old: exec-once=dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=wlroots
           additional = ''
-            exec-once=sh -c 'dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=naitre && systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP && systemctl --user start graphical-session.target'
+            exec-once=sh -c 'dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=naitre && systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP && systemctl --user start naitre-session.target'
             exec-once=wlr-randr --output eDP-1 --scale 1.15 --mode 1920x1080
             exec-once=wl-paste --watch cliphist store
             exec-once=dex --autostart environment naitre

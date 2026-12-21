@@ -202,7 +202,7 @@ let
     cat9-wrapped
   ];
   bundleHaskell = with pkgs; [
-    haskell.compiler.native-bignum.ghc98
+    # haskell.compiler.native-bignum.ghc98
     haskellPackages.cabal-install
     cabal2nix
     stack
