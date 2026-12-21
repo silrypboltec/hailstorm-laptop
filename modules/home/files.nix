@@ -142,9 +142,11 @@ in
       "askai.sh"
       "dmenu.sh"
       "screenrecord.sh"
+      "recordme.sh"
       "unshell.sh"
       "naitreinfo.sh"
       "naitrewins.sh"
+      "cord.sh"
     ]
     // link ".scripts" scripts [
       "ncdu.nix"
