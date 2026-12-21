@@ -22,8 +22,6 @@ let
     keepassxc
     qbittorrent
     discord
-    signal-desktop-bin
-    telegram-desktop
     libreoffice
     zathura
     texliveFull
