@@ -32,6 +32,8 @@ in
           #   exec-once=dms run
           additional = ''
             exec-once=${sessionBootstrap}
+            exec-once=nixmacs-wayland --fg-daemon
+            exec-once=island toggle
             exec-once=wlr-randr --output eDP-1 --scale 1.15 --mode 1920x1080
             exec-once=wl-paste --watch cliphist store
             exec-once=dex --autostart environment naitre
