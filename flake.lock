@@ -497,11 +497,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1797954018,
-        "narHash": "sha256-nprdAWtAoP4PyetCkLvfU7cL59w5ysfEYQlyMafCIYI=",
+        "lastModified": 1797954409,
+        "narHash": "sha256-c2O/JAN4M4/5ivhYqG9DFqMyVZIy5IR9s9iGmawvsgc=",
         "owner": "silrypboltec",
         "repo": "jonabron",
-        "rev": "2a0579be94a138187c48da5ee8954ed038e104ba",
+        "rev": "a4d02e1df469cde113cd275a410f3a4785ac0dff",
         "type": "github"
       },
       "original": {
