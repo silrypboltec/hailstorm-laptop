@@ -170,6 +170,7 @@ in
       "naitrewins.sh"
       "cord.sh"
       "privterm.sh"
+      "shiftRightClick.sh"
     ]
     // link ".scripts" scripts [
       "ncdu.nix"

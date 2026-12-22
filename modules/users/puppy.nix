@@ -128,6 +128,7 @@ let
     wl-clipboard
     cliphist
     wlr-randr
+    unstable.ydotool
     brightnessctl
     playerctl
     wireplumber
