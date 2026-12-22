@@ -33,7 +33,7 @@ Config(
                 layer_shell: true,
             ),
             auto_minimize_timeout: 5000,
-            max_activities: 6,
+            max_activities: 7,
             max_active: 1,
             reorder_on_add: true,
             reorder_on_reload: true,

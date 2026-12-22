@@ -95,7 +95,9 @@ fn producer(module: &VolumeModule) {
         let act = widget::get_activity(module.base_module.prop_send(), NAME, "volume-activity", "");
         module.base_module.register_activity(act).unwrap();
     }
-    for activity in activities.blocking_lock().list_activities() {
+    // bind first: a guard temporary in the `for` expression would live through the loop body (deadlock)
+    let list = activities.blocking_lock().list_activities();
+    for activity in list {
         let state = activities
             .blocking_lock()
             .get_property_any_blocking(activity.activity(), "state")
