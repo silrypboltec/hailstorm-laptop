@@ -38,15 +38,71 @@ Config(
             reorder_on_add: true,
             reorder_on_reload: true,
             windows: {
-                "": (
+                "left": (
+                    window_position: (
+                        layer: (
+                            Layer: "Top",
+                        ),
+                        h_anchor: (
+                            Alignment: "Start",
+                        ),
+                        v_anchor: (
+                            Alignment: "Start",
+                        ),
+                        margin_x: 8,
+                        margin_y: 0,
+                        exclusive_zone: -1,
+                        monitor: "",
+                        layer_shell: true,
+                    ),
                     activity_order: [
                         "ClockModule",
-                        "script-activity-0-@ScriptModule",
-                        "script-activity-1-@ScriptModule",
-                        "SystrayModule",
+                        "script-activity-0-left@ScriptModule",
+                    ],
+                ),
+                "center": (
+                    window_position: (
+                        layer: (
+                            Layer: "Top",
+                        ),
+                        h_anchor: (
+                            Alignment: "Center",
+                        ),
+                        v_anchor: (
+                            Alignment: "Start",
+                        ),
+                        margin_x: 0,
+                        margin_y: 0,
+                        exclusive_zone: -1,
+                        monitor: "",
+                        layer_shell: true,
+                    ),
+                    activity_order: [
                         "MusicModule",
-                        "PowerModule",
+                        "script-activity-0-center@ScriptModule",
+                    ],
+                ),
+                "right": (
+                    window_position: (
+                        layer: (
+                            Layer: "Top",
+                        ),
+                        h_anchor: (
+                            Alignment: "End",
+                        ),
+                        v_anchor: (
+                            Alignment: "Start",
+                        ),
+                        margin_x: 8,
+                        margin_y: 0,
+                        exclusive_zone: -1,
+                        monitor: "",
+                        layer_shell: true,
+                    ),
+                    activity_order: [
                         "VolumeModule",
+                        "PowerModule",
+                        "SystrayModule",
                     ],
                 ),
             },
@@ -76,7 +132,7 @@ Config(
     module_config: {
         "SystrayModule": (
             menu_height_mode: "2-step",
-            windows: {},
+            windows: {"right": [(menu_height_mode: "2-step")]},
         ),
         "MusicModule": (
             preferred_player: "",
@@ -84,7 +140,7 @@ Config(
             scrolling_label_speed: 25.0,
             cava_visualizer_script: "cava -p ~/.config/dynisland/scripts/cava-config | awk '{print substr($0, 1, length($0)-1); fflush()}'",
             use_fallback_player: true,
-            windows: {},
+            windows: {"center": [(use_fallback_player: true)]},
         ),
         "PowerModule": (
             battery: "",
@@ -97,7 +153,7 @@ Config(
             background_color: "#FFFFFF2E",
             max_duration_secs: 36000,
             draw_bars: true,
-            windows: {},
+            windows: {"right": [(hide_if_missing: true)]},
         ),
         "VolumeModule": (),
         "ScriptModule": (
@@ -106,13 +162,15 @@ Config(
             max_width: 300,
             minimal_image: "image-missing-symbolic",
             windows: {
-                "": [
+                "center": [
                     (
                         exec: "~/.config/dynisland/scripts/combined.sh",
                         minimal_image: "view-app-grid-symbolic",
                         scrolling: false,
                         max_width: 44,
                     ),
+                ],
+                "left": [
                     (
                         exec: "~/.config/dynisland/scripts/workspace.sh",
                         minimal_image: "view-app-grid-symbolic",
@@ -128,7 +186,7 @@ Config(
             minute_hand_color: "#FFFFFFCC",
             tick_color: "#FFFFFF66",
             circle_color: "#FFFFFF4D",
-            windows: {},
+            windows: {"left": [(format_24h: true)]},
         ),
     },
     debug: None,

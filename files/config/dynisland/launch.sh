@@ -12,14 +12,14 @@ flock -n 9 || { echo "launcher already running" >&2; exit 1; }
 child=
 trap '[ -n "$child" ] && kill "$child" 2>/dev/null; exit 0' TERM INT HUP
 
-# Keep the workspace pill (script-activity-1) extended: re-send after each daemon (re)start and every 10 min.
+# Keep the workspace pill (script-activity-0-left) extended: re-send after each daemon (re)start and every 10 min.
 # Args to activity-notification: <activity> <mode 1=compact> <duration>.
 last_pid=; last_pin=0
 pin_workspaces() {
   local pid; pid=$(pgrep -f '(^|/)\.?dynisland(-wrapped)? daemon$' | head -1)
   if [ "$pid" != "$last_pid" ] || (( SECONDS - last_pin > 600 )); then
     sleep 3   # let the activities register after a (re)start
-    dynisland activity-notification 'script-activity-1-@ScriptModule' 1 3600000 >/dev/null 2>&1 9>&-
+    dynisland activity-notification 'script-activity-0-left@ScriptModule' 1 3600000 >/dev/null 2>&1 9>&-
     last_pid=$pid; last_pin=$SECONDS
   fi
 }

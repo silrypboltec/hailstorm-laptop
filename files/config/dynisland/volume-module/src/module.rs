@@ -92,7 +92,7 @@ fn read_state() -> String {
 fn producer(module: &VolumeModule) {
     let activities = module.base_module.registered_activities();
     if activities.blocking_lock().list_activities().is_empty() {
-        let act = widget::get_activity(module.base_module.prop_send(), NAME, "volume-activity", "");
+        let act = widget::get_activity(module.base_module.prop_send(), NAME, "volume-activity", "right");
         module.base_module.register_activity(act).unwrap();
     }
     // bind first: a guard temporary in the `for` expression would live through the loop body (deadlock)
