@@ -59,6 +59,7 @@ let
     unstable.tgpt
     unstable.claude-code
     unstable.code-cursor
+    unstable.vscode.fhs
   ];
   bundleVMsAndContainers = with pkgs; [
     dive
