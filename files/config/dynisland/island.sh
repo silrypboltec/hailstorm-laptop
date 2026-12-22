@@ -28,13 +28,13 @@ killall_island() {
 
 reserve() {
   local ron="$dir/dynisland.ron" cur h new
-  # first exclusive_zone in the file belongs to DynamicLayout
-  cur=$(grep -m1 -oE 'exclusive_zone: -?[0-9]+' "$ron" | grep -oE -- '-?[0-9]+$')
+  # only the "center" window reserves space (one zone for the whole bar; per-window zones would stack)
+  cur=$(sed -n '/"center": (/,/exclusive_zone/{/exclusive_zone/p}' "$ron" | grep -oE -- '-?[0-9]+' | tail -1)
   h=$(grep -m1 -oE 'minimal_height: [0-9]+' "$ron" | grep -oE '[0-9]+$')
   local memo="$dir/.reserve_zone"   # remembers your last reserved size across toggles
   if [ "$cur" = "-1" ]; then new=$(cat "$memo" 2>/dev/null || echo "$h"); echo "reserving space (${new}px)"
   else echo "$cur" >"$memo"; new=-1; echo "overlay mode (no reserved space)"; fi
-  sed -i "0,/exclusive_zone: -\?[0-9]\+/s//exclusive_zone: $new/" "$ron"
+  sed -i "/\"center\": (/,/exclusive_zone/s/exclusive_zone: -\?[0-9]\+/exclusive_zone: $new/" "$ron"
   # `dynisland reload` freezes the island when the layer-shell zone changes, so restart it instead
   if running; then killall_island; setsid -f "$dir/launch.sh" >/dev/null 2>&1; fi
 }
