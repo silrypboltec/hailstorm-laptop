@@ -143,6 +143,9 @@ let
     wf-recorder
     unstable.dynisland
     unstable.cava
+    (writeShellScriptBin "island" ''
+      exec "$HOME/.config/dynisland/island.sh" "$@"
+    '')
     xwayland
     xwayland-satellite
     # xdg-desktop-portal
