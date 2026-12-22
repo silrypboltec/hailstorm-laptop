@@ -1,6 +1,9 @@
 { inputs, pkgs, ... }:
 {
   programs = {
+    ydotool = {
+      enable = true;
+    };
     direnv = {
       enable = true;
       package = pkgs.unstable.direnv;

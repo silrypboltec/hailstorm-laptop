@@ -279,6 +279,7 @@ in
       "plugdev"
       "guixbuild"
       "docker"
+      "ydotool"
       "libvirtd"
     ]
     ++ (pkgs.lib.optional config.services.kubo.enable config.services.kubo.group);
