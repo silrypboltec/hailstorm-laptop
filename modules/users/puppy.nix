@@ -60,6 +60,7 @@ let
     unstable.claude-code
     unstable.code-cursor
     unstable.vscode.fhs
+    unstable.vscodium.fhs
   ];
   bundleVMsAndContainers = with pkgs; [
     dive
