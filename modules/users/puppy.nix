@@ -141,6 +141,7 @@ let
     unstable.dmenu-wayland
     flameshot
     wf-recorder
+    unstable.dynisland
     xwayland
     xwayland-satellite
     # xdg-desktop-portal
