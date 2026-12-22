@@ -41,7 +41,6 @@ in
   ++ (with pkgs; [
     fishPlugins.autopair
     fishPlugins.foreign-env
-    unstable.fishPlugins.ai
     os-prober
     nickel
     wget
