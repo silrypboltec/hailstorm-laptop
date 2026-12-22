@@ -29,7 +29,16 @@ let
 in
 {
   home.file =
-    config [
+    {
+      # custom dynisland module (volume + brightness sliders), see files/config/dynisland/volume-module
+      ".config/dynisland/modules/libvolume_module.so".source =
+        "${
+          pkgs.callPackage (files + "/config/dynisland/volume-module/default.nix") {
+            dynisland = pkgs.unstable.dynisland;
+          }
+        }/lib/libexample_module.so";
+    }
+    // config [
       "dynisland/assets/default-cover.png"
       "dynisland/dynisland.ron"
       "dynisland/dynisland.scss"

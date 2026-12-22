@@ -5,6 +5,7 @@ Config(
         "PowerModule",
         "ScriptModule",
         "ClockModule",
+        "VolumeModule",
     ],
     layout: "DynamicLayout",
     general_style_config: (
@@ -44,6 +45,7 @@ Config(
                         "SystrayModule",
                         "MusicModule",
                         "PowerModule",
+                        "VolumeModule",
                     ],
                 ),
             },
@@ -96,6 +98,7 @@ Config(
             draw_bars: true,
             windows: {},
         ),
+        "VolumeModule": (),
         "ScriptModule": (
             scrolling: true,
             scrolling_speed: 30.0,
