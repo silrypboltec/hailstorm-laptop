@@ -41,7 +41,8 @@ Config(
                 "": (
                     activity_order: [
                         "ClockModule",
-                        "ScriptModule",
+                        "script-activity-0-@ScriptModule",
+                        "script-activity-1-@ScriptModule",
                         "SystrayModule",
                         "MusicModule",
                         "PowerModule",
