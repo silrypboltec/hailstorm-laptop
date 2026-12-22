@@ -1,0 +1,131 @@
+Config(
+    loaded_modules: [
+        "SystrayModule",
+        "MusicModule",
+        "PowerModule",
+        "ScriptModule",
+        "ClockModule",
+    ],
+    layout: "DynamicLayout",
+    general_style_config: (
+        minimal_height: 35,
+        minimal_width: 60,
+        blur_radius: 8.0,
+        enable_drag_stretch: false,
+    ),
+    layout_configs: {
+        "DynamicLayout": (
+            window_position: (
+                layer: (
+                    Layer: "Top",
+                ),
+                h_anchor: (
+                    Alignment: "Center",
+                ),
+                v_anchor: (
+                    Alignment: "Start",
+                ),
+                margin_x: 0,
+                margin_y: 0,
+                exclusive_zone: -1,
+                monitor: "",
+                layer_shell: true,
+            ),
+            auto_minimize_timeout: 5000,
+            max_activities: 6,
+            max_active: 1,
+            reorder_on_add: true,
+            reorder_on_reload: true,
+            windows: {
+                "": (
+                    activity_order: [
+                        "ClockModule",
+                        "ScriptModule",
+                        "SystrayModule",
+                        "MusicModule",
+                        "PowerModule",
+                    ],
+                ),
+            },
+        ),
+        "FallbackLayout": (
+            orientation_horizontal: true,
+            window_position: (
+                layer: (
+                    Layer: "Top",
+                ),
+                h_anchor: (
+                    Alignment: "Center",
+                ),
+                v_anchor: (
+                    Alignment: "Start",
+                ),
+                margin_x: 0,
+                margin_y: 0,
+                exclusive_zone: -1,
+                monitor: "",
+                layer_shell: true,
+            ),
+            auto_minimize_timeout: 5000,
+            windows: {},
+        ),
+    },
+    module_config: {
+        "SystrayModule": (
+            menu_height_mode: "2-step",
+            windows: {},
+        ),
+        "MusicModule": (
+            preferred_player: "",
+            default_album_art_url: "file:///home/puppy/.config/dynisland/assets/default-cover.png",
+            scrolling_label_speed: 25.0,
+            cava_visualizer_script: "cava -p ~/.config/dynisland/scripts/cava-config | awk '{print substr($0, 1, length($0)-1); fflush()}'",
+            use_fallback_player: true,
+            windows: {},
+        ),
+        "PowerModule": (
+            battery: "",
+            name: "",
+            hide_if_missing: true,
+            percentage_pango_markup: "<span font_desc=\"BlexMono Nerd Font Medium 11\" foreground=\"#FFFFFFFF\">{}</span>",
+            charging_color: "#5CE6A0FF",
+            normal_color: "#E6E6E6FF",
+            low_color: "#FFD060FF",
+            background_color: "#FFFFFF2E",
+            max_duration_secs: 36000,
+            draw_bars: true,
+            windows: {},
+        ),
+        "ScriptModule": (
+            scrolling: true,
+            scrolling_speed: 30.0,
+            max_width: 300,
+            minimal_image: "image-missing-symbolic",
+            windows: {
+                "": [
+                    (
+                        exec: "~/.config/dynisland/scripts/combined.sh",
+                        minimal_image: "view-app-grid-symbolic",
+                        scrolling: false,
+                        max_width: 44,
+                    ),
+                    (
+                        exec: "~/.config/dynisland/scripts/workspace.sh",
+                        minimal_image: "view-app-grid-symbolic",
+                        scrolling: false,
+                        max_width: 14,
+                    ),
+                ],
+            },
+        ),
+        "ClockModule": (
+            format_24h: true,
+            hour_hand_color: "#FFFFFFF2",
+            minute_hand_color: "#FFFFFFCC",
+            tick_color: "#FFFFFF66",
+            circle_color: "#FFFFFF4D",
+            windows: {},
+        ),
+    },
+    debug: None,
+)

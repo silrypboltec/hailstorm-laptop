@@ -1,0 +1,90 @@
+/* "Liquid glass" look. GTK4 CSS has no backdrop-filter, so real blur comes from the
+   compositor (see note in the chat); everything else is faked with translucency,
+   gradients and inner highlights. Tweak with `dynisland inspector`. */
+
+activity-widget {
+  font-family: "BlexMono Nerd Font", "DejaVu Sans Mono", monospace;
+  font-size: 13px; //11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.94);
+
+  /* tinted glass body: soft top sheen fading into a dark translucent base */
+  background-color: rgba(6, 6, 9, 0.85);
+  background-image: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.10) 0%,
+      rgba(255, 255, 255, 0.03) 40%,
+      rgba(255, 255, 255, 0.00) 100%);
+  border-radius: 22px;
+
+  /* thin specular rim: bright on top, faint underneath */
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top-color: rgba(255, 255, 255, 0.42);
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 0 18px rgba(255, 255, 255, 0.05),
+    0 10px 28px rgba(0, 0, 0, 0.38),
+    0 2px 6px rgba(0, 0, 0, 0.25);
+
+  transition: background-color 250ms ease, border-radius 250ms ease, box-shadow 250ms ease;
+}
+
+activity-widget:hover {
+  background-color: rgba(14, 14, 18, 0.78);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 0 22px rgba(255, 255, 255, 0.08),
+    0 12px 32px rgba(0, 0, 0, 0.42),
+    0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+activity-widget.in-expanded-mode,
+activity-widget.in-overlay-mode {
+  border-radius: 20px;
+}
+
+activity-widget label {
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* symbolic icons: slightly dimmer than text, like SF Symbols */
+activity-widget image {
+  color: rgba(255, 255, 255, 0.82);
+  -gtk-icon-style: symbolic;
+  -gtk-icon-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* The media module ships solid-black mode backgrounds. The repeated class raises specificity
+   so these win over the module's own CSS regardless of load order. */
+.music-activity.music-activity.music-activity .mode-minimal,
+.music-activity.music-activity.music-activity .mode-compact,
+.music-activity.music-activity.music-activity .mode-expanded {
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  border-color: transparent;
+}
+.music-activity.music-activity.music-activity .album-art image {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.music-activity.music-activity.music-activity .controls button {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* visualizer disabled: hide whatever is left of it */
+.music-activity.music-activity.music-activity .visualizer {
+  opacity: 100;
+  margin: 0;
+  min-width: 0;
+}
+
+/* smaller cover art in minimal/compact mode (module default is 28px) */
+.music-activity.music-activity.music-activity .mode-minimal .album-art image,
+.music-activity.music-activity.music-activity .mode-compact .album-art image {
+  -gtk-icon-size: 22px;
+}

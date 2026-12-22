@@ -30,6 +30,19 @@ in
 {
   home.file =
     config [
+      "dynisland/assets/default-cover.png"
+      "dynisland/dynisland.ron"
+      "dynisland/dynisland.scss"
+      "dynisland/island.sh"
+      "dynisland/scripts/cava-config"
+      "dynisland/scripts/cava.sh"
+      "dynisland/scripts/claude.sh"
+      "dynisland/scripts/combined.sh"
+      "dynisland/scripts/net.sh"
+      "dynisland/scripts/record.sh"
+      "dynisland/scripts/stats.sh"
+      "dynisland/scripts/weather.sh"
+      "dynisland/scripts/workspace.sh"
       "btop/btop.conf"
       "btop/themes/rumda.theme"
       "dunst/dunstrc"
