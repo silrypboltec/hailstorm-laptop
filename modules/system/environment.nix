@@ -11,7 +11,6 @@ let
   dolphin = pkgs.unstable.kdePackages.dolphin;
 in
 {
-  environment.sessionVariables.PATH = "/run/current-system/sw/bin:/run/wrappers/bin:$PATH";
 
   environment.variables = {
     EDITOR = "nixmacs-wayland";

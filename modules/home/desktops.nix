@@ -1,5 +1,15 @@
 # Wayland compositors (Naitre HUD, MangoWC) and their shells/launchers.
 { inputs, pkgs, ... }:
+let
+  # Compositor env (env= in main.conf) never reaches systemd user units (vicinae, portals, ...) on its own; push it once at startup.
+  sessionVars = builtins.concatStringsSep " " [
+    "PATH" "WAYLAND_DISPLAY" "DISPLAY" "XDG_CURRENT_DESKTOP" "XDG_SESSION_TYPE" "XDG_SESSION_DESKTOP"
+    "MANGO_INSTANCE_SIGNATURE" "NAITRE_INSTANCE_SIGNATURE"
+    "QT_QPA_PLATFORM" "QT_QPA_PLATFORMTHEME" "QT_WAYLAND_DISABLE_WINDOWDECORATION" "GDK_BACKEND"
+    "MOZ_ENABLE_WAYLAND" "NIXOS_OZONE_WL" "ELECTRON_OZONE_PLATFORM_HINT" "OZONE_PLATFORM"
+    "SDL_VIDEODRIVER" "_JAVA_AWT_WM_NONREPARENTING" "WINDOW_MANAGER"
+  ];
+in
 {
   wayland = {
     windowManager = {
@@ -13,7 +23,7 @@
           #   exec-once=vicinae server
           #   exec-once=dms run
           additional = ''
-            exec-once=sh -c 'dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=naitre && systemctl --user import-environment PATH WAYLAND_DISPLAY XDG_CURRENT_DESKTOP MANGO_INSTANCE_SIGNATURE NAITRE_INSTANCE_SIGNATURE && systemctl --user start naitre-session.target'
+            exec-once=sh -c 'dbus-update-activation-environment --systemd ${sessionVars} && systemctl --user import-environment ${sessionVars} && systemctl --user start naitre-session.target'
             exec-once=wlr-randr --output eDP-1 --scale 1.15 --mode 1920x1080
             exec-once=wl-paste --watch cliphist store
             exec-once=dex --autostart environment naitre
