@@ -168,6 +168,7 @@ let
   bundleJonabron = with inputs.jonabron.packages.${pkgs.stdenv.hostPlatform.system}; [
     grok-bot
     sovbus
+    wallhaven-carousel
     urbit
     lookinglass
     walletinfo
