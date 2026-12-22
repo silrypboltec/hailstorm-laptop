@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ pkgs, lib, ... }:
 {
   # Colorschemes: files/config/kitty/*Colorscheme.conf (linked in files.nix);
   # `include ~/.config/kitty/main.conf` at the end is for local overrides.
@@ -6,7 +6,6 @@
     enable = true;
     extraConfig = builtins.readFile ../../files/config/kitty/extra.conf;
   };
-
   programs.alacritty = {
     enable = true;
     settings = {
