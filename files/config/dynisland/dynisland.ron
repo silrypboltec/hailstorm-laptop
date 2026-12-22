@@ -34,7 +34,7 @@ Config(
             ),
             auto_minimize_timeout: 5000,
             max_activities: 7,
-            max_active: 1,
+            max_active: 3,
             reorder_on_add: true,
             reorder_on_reload: true,
             windows: {
