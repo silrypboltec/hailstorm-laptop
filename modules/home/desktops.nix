@@ -9,6 +9,14 @@ let
     "MOZ_ENABLE_WAYLAND" "NIXOS_OZONE_WL" "ELECTRON_OZONE_PLATFORM_HINT" "OZONE_PLATFORM"
     "SDL_VIDEODRIVER" "_JAVA_AWT_WM_NONREPARENTING" "WINDOW_MANAGER"
   ];
+  # Script instead of an inline `sh -c '...'`: the compositor's exec-once does not honour nested quotes. Logs to journal (-t naitre-session).
+  sessionBootstrap = pkgs.writeShellScript "naitre-session-bootstrap" ''
+    exec > >(${pkgs.systemd}/bin/systemd-cat -t naitre-session) 2>&1
+    set -x
+    ${pkgs.dbus}/bin/dbus-update-activation-environment --systemd ${sessionVars}
+    ${pkgs.systemd}/bin/systemctl --user import-environment ${sessionVars}
+    ${pkgs.systemd}/bin/systemctl --user start naitre-session.target
+  '';
 in
 {
   wayland = {
@@ -23,7 +31,7 @@ in
           #   exec-once=vicinae server
           #   exec-once=dms run
           additional = ''
-            exec-once=sh -c 'dbus-update-activation-environment --systemd ${sessionVars} && systemctl --user import-environment ${sessionVars} && systemctl --user start naitre-session.target'
+            exec-once=${sessionBootstrap}
             exec-once=wlr-randr --output eDP-1 --scale 1.15 --mode 1920x1080
             exec-once=wl-paste --watch cliphist store
             exec-once=dex --autostart environment naitre
