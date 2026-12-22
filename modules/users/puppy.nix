@@ -142,6 +142,7 @@ let
     flameshot
     wf-recorder
     unstable.dynisland
+    unstable.cava
     xwayland
     xwayland-satellite
     # xdg-desktop-portal
