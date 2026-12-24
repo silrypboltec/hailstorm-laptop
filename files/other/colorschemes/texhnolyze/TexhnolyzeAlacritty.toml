@@ -1,0 +1,51 @@
+[cursor.style]
+blinking = "Off"
+shape = "Beam"
+
+[font]
+size = 14
+
+[font.normal]
+family = "DejaVu Sans Mono"
+style = "Regular"
+
+[font.offset]
+x = 0
+y = 0
+
+[window]
+opacity = 0.95
+
+[window.padding]
+x = 5
+y = 5
+
+[colors.primary]
+background = "#13140d"
+foreground = "#e5e3d6"
+
+[colors.normal]
+black = "#13140d"
+red = "#eb7b6a"
+green = "#71cd66"
+yellow = "#ffea72"
+blue = "#b7c266"
+magenta = "#434b05"
+cyan = "#c3cd7c"
+white = "#d5d7ca"
+
+[colors.bright]
+black = "#42433a"
+red = "#ffac9f"
+green = "#a8f69f"
+yellow = "#fff1a5"
+blue = "#d8e195"
+magenta = "#f6ffb8"
+cyan = "#f9ffd1"
+white = "#fefff8"
+
+[general]
+live_config_reload = true
+import = [
+  "~/.config/alacritty/dank-theme.toml"
+]

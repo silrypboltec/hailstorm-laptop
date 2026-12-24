@@ -1,0 +1,44 @@
+! Fonts
+*.faceName: DejaVu Sans Mono
+*.faceSize: 13
+*.renderFont: true
+Sxiv.font: DejaVu Sans-13
+URxvt.font:           xft:DejaVu Sans Mono:size=13
+URxvt.boldFont:       xft:DejaVu Sans Mono:bold:size=13
+XTerm*faceName:       DejaVu Sans Mono
+XTerm*faceSize:       13
+Xcursor.size: 32
+
+! Copying
+xterm*locale: true
+xterm*utf8: 2
+XTerm*VT100.Translations: #override \
+      Shift Ctrl<Key>V: insert-selection(CLIPBOARD) \n\
+      Shift Ctrl<Key>V: insert-selection(PRIMARY) \n\
+      Shift<Btn1Down>: select-start() \n\
+      Shift<Btn1Motion>: select-extend() \n\
+      Shift<Btn1Up>: select-end(CLIPBOARD) \n\
+
+! Colors
+*.foreground:         #e5e3d6
+*.background:         #13140d
+*.cursorColor:        #c3cd7c
+*.color0:             #13140d
+*.color8:             #42433a
+*.color1:             #eb7b6a
+*.color9:             #ffac9f
+*.color2:             #71cd66
+*.color10:            #a8f69f
+*.color3:             #ffea72
+*.color11:            #fff1a5
+*.color4:             #b7c266
+*.color12:            #d8e195
+*.color5:             #434b05
+*.color13:            #f6ffb8
+*.color6:             #c3cd7c
+*.color14:            #f9ffd1
+*.color7:             #d5d7ca
+*.color15:            #fefff8
+URxvt.cursorColor2:   #2e3400
+URxvt.highlightColor: #c7c9a7
+URxvt.highlightTextColor: #2f321a
