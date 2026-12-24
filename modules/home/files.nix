@@ -171,6 +171,7 @@ in
       "cord.sh"
       "privterm.sh"
       "shiftRightClick.sh"
+      "hashdir.sh"
     ]
     // link ".scripts" scripts [
       "ncdu.nix"
