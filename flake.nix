@@ -36,8 +36,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     naitre = {
-      # url = "github:silrypboltec/NaitreHUD?ref=dev";
-      url = "github:silrypboltec/NaitreHUD";
+      url = "github:silrypboltec/NaitreHUD?ref=bleeding";
+      # url = "github:silrypboltec/NaitreHUD";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia = {
