@@ -125,7 +125,7 @@ in
     };
   };
   services.mullvad-vpn = {
-    enable = false;
+    enable = true;
     package = pkgs.unstable.mullvad;
     gui = {
       enable = true;
