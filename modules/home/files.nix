@@ -172,6 +172,7 @@ in
       "privterm.sh"
       "shiftRightClick.sh"
       "hashdir.sh"
+      "list-devices.sh"
     ]
     // link ".scripts" scripts [
       "ncdu.nix"
