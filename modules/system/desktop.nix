@@ -27,9 +27,6 @@
     niri = {
       enable = true;
     };
-    mango = {
-      enable = false;
-    };
     xwayland = {
       enable = true;
     };
