@@ -283,6 +283,7 @@ in
       "docker"
       "ydotool"
       "libvirtd"
+      "ollama"
     ]
     ++ (pkgs.lib.optional config.services.kubo.enable config.services.kubo.group);
     openssh.authorizedKeys.keys = [

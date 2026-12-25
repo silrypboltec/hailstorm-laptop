@@ -4,6 +4,7 @@
     enable = true;
     host = "127.0.0.1";
     port = 11434;
+    group = "ollama";
     home = "/mnt/windows/Users/glenda/ollama";
     models = "/mnt/windows/Users/glenda/ollama/models"; # Model Directory
     environmentVariables = {
