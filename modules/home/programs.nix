@@ -8,6 +8,7 @@
   };
   programs.alacritty = {
     enable = true;
+    package = pkgs.unstable.alacritty-graphics;
     settings = {
       general.live_config_reload = true;
       font = lib.mkForce {
