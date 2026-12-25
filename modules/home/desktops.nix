@@ -16,10 +16,25 @@ let
   '';
 in
 {
+  # Programs that start with NaitreHUD, included by config.AKUTEN and config.conf
+  xdg.configFile."naitre/session.conf".text = ''
+    exec-once=${sessionBootstrap}
+    exec-once=nixmacs-wayland --fg-daemon
+    exec-once=island toggle
+    exec-once=wl-paste --watch cliphist store
+    exec-once=dex --autostart environment naitre
+    exec-once=gammastep -l 52.520008:13.404954 -t 4000:4000
+    exec-once=sway-audio-idle-inhibit
+    exec-once=island reserve
+    exec=xwayland-satellite :0
+  '';
   wayland = {
     windowManager = {
       naitre = {
         enable = true;
+        akuma = {
+          enable = true;
+        };
         systemd = {
           enable = true;
           variables = [
@@ -48,17 +63,8 @@ in
         };
         modularize = {
           enable = true;
-          additional = ''
-            exec-once=${sessionBootstrap}
-            exec-once=nixmacs-wayland --fg-daemon
-            exec-once=island toggle
-            exec-once=wl-paste --watch cliphist store
-            exec-once=dex --autostart environment naitre
-            exec-once=gammastep -l 52.520008:13.404954 -t 4000:4000
-            exec-once=sway-audio-idle-inhibit
-            exec-once=island reserve
-            exec=xwayland-satellite :0
-          '';
+          # config.conf is only read while akuma is off
+          additional = "source=~/.config/naitre/session.conf";
         };
         scripts = {
           exit = {
