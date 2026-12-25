@@ -541,11 +541,11 @@
         "scenefx": "scenefx_2"
       },
       "locked": {
-        "lastModified": 1798175430,
-        "narHash": "sha256-ZiEhg5fAKsVNM6pOcDR/pS+eDuAJRDFhy90BXONmW1M=",
+        "lastModified": 1798182154,
+        "narHash": "sha256-pW0pcOZUZJ/hVthEVjjHUhKMaDH0e1LBTQ6PoxN/84Y=",
         "owner": "silrypboltec",
         "repo": "NaitreHUD",
-        "rev": "f4fd3f63ace1b7ab7166c9e28df94e6af24ec065",
+        "rev": "88051ec92bdea787dde55982a65dfd724038c90d",
         "type": "github"
       },
       "original": {
