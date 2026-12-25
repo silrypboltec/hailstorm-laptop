@@ -11,14 +11,12 @@ let
   dolphin = pkgs.unstable.kdePackages.dolphin;
 in
 {
-
   environment.variables = {
     EDITOR = "nixmacs-wayland";
     VISUAL = "nixmacs-wayland";
     PAGER = "less";
     TERMINAL = "kitty";
   };
-
   environment.systemPackages = [
     emacs-wayland
     emacs-x11
@@ -52,7 +50,6 @@ in
     gnumake
     gcc
   ]);
-
   xdg = {
     portal = {
       enable = true;

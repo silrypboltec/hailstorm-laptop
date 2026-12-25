@@ -16,7 +16,6 @@ in
 
     # Wayland Compositors
     inputs.naitre.nixosModules.naitre
-    inputs.mango.nixosModules.mango
     inputs.halley.nixosModules.default
 
     # Unsorted

@@ -106,19 +106,13 @@ in
         General = {
           useGrimAdapter = true;
           disabledGrimWarning = true;
-          savePath = "/home/puppy/Pictures/screenshots";
+          savePath = "/home/puppy/Pictures/Screenshots";
           saveAsFileExtension = ".png";
           disabledTrayIcon= false;
           copyPathAfterSave= true;
           uploadWithoutConfirmation= false;
         };
       };
-    };
-  };
-  programs = {
-    noctalia-shell = {
-      enable = true;
-      package = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
     };
   };
 }

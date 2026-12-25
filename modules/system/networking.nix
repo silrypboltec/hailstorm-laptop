@@ -2,16 +2,23 @@
 {
   networking = {
     hostName = "hailstorm";
-    networkmanager.enable = true;
+    networkmanager = {
+      enable = true;
+    };
     firewall = {
       checkReversePath = lib.mkForce false;
       trustedInterfaces = [
         "tailscale0"
         config.services.tailscale.interfaceName
       ];
-      allowedUDPPorts = [ config.services.tailscale.port ];
+      allowedUDPPorts = [
+        config.services.tailscale.port
+      ];
     };
   };
-
-  services.resolved.enable = true;
+  services = {
+    resolved = {
+      enable = true;
+    };
+  };
 }

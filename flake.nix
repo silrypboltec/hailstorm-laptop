@@ -29,12 +29,7 @@
     nix-search-tv.url = "github:3timeslazy/nix-search-tv";
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
     jonabron.url = "github:silrypboltec/jonabron";
-
     # Desktops / shells
-    mango = {
-      url = "github:DreamMaoMao/mango";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     naitre = {
       url = "github:silrypboltec/NaitreHUD?ref=bleeding";
       # url = "github:silrypboltec/NaitreHUD";
@@ -69,7 +64,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.astal.follows = "astal";
     };
-
     # Editors
     nixmacs = {
       url = "github:silrypboltec/NixMacs";
@@ -77,7 +71,6 @@
       inputs.home-manager.follows = "home-manager";
     };
   };
-
   outputs =
     inputs@{ nixpkgs, home-manager, ... }:
     let
@@ -98,11 +91,9 @@
               default = [ ];
               internal = true;
             };
-
             disabledModules = [
               "services/networking/mullvad-vpn.nix"
             ];
-
             imports = [
               (inputs.nixpkgs-unstable + "/nixos/modules/services/networking/mullvad-vpn.nix")
               (
@@ -115,7 +106,6 @@
           })
         ];
       };
-
       # Standalone Home-Manager: `home-rebuild` alias.
       homeConfigurations.puppy = home-manager.lib.homeManagerConfiguration {
         pkgs = nixpkgs.legacyPackages.${system};

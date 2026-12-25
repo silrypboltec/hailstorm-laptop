@@ -6,6 +6,8 @@
     backupFileExtension = "backup";
     extraSpecialArgs = { inherit inputs pkgs; };
     sharedModules = import ./home/inputs.nix inputs;
-    users.puppy = import ./home;
+    users = {
+      puppy = import ./home;
+    };
   };
 }
