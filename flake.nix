@@ -35,10 +35,6 @@
       # url = "github:silrypboltec/NaitreHUD";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    noctalia = {
-      url = "github:silrypboltec/noctalia-shell";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
     dms = {
       url = "github:duxlabs-dev/dux-shell";
     };
