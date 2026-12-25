@@ -23,6 +23,7 @@ let
     qbittorrent
     discord
     libreoffice
+    unstable.markless
     zathura
     texliveFull
     localsend
