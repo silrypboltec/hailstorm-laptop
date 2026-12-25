@@ -802,26 +802,6 @@
         "type": "github"
       }
     },
-    "noctalia": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs-unstable"
-        ]
-      },
-      "locked": {
-        "lastModified": 1769087344,
-        "narHash": "sha256-84zPgHJ2bUL+01ZusuWEQDb0ABrNpJbfruYFCPO4uSc=",
-        "owner": "silrypboltec",
-        "repo": "noctalia-shell",
-        "rev": "023daa6329c910e82c9462909f1a281d0300df2d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "silrypboltec",
-        "repo": "noctalia-shell",
-        "type": "github"
-      }
-    },
     "nur": {
       "inputs": {
         "flake-parts": [
@@ -889,7 +869,6 @@
         "nixpkgs": "nixpkgs_5",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nixvim": "nixvim",
-        "noctalia": "noctalia",
         "spicetify-nix": "spicetify-nix",
         "stylix": "stylix",
         "vicinae": "vicinae",
