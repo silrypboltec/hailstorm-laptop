@@ -30,11 +30,12 @@ in
           # Removed:
           #   exec-once=vicinae server
           #   exec-once=dms run
+          # Removed WLR-Randr:
+          #   exec-once=wlr-randr --output eDP-1 --scale 1.15 --mode 1920x1080
           additional = ''
             exec-once=${sessionBootstrap}
             exec-once=nixmacs-wayland --fg-daemon
             exec-once=island toggle
-            exec-once=wlr-randr --output eDP-1 --scale 1.15 --mode 1920x1080
             exec-once=wl-paste --watch cliphist store
             exec-once=dex --autostart environment naitre
             exec-once=gammastep -l 52.520008:13.404954 -t 4000:4000
