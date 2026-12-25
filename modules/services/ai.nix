@@ -5,7 +5,7 @@
     host = "127.0.0.1";
     port = 11434;
     group = "ollama";
-    # home = "/mnt/windows/Users/glenda/ollama";
+    home = "/mnt/windows/Users/glenda/ollama";
     models = "/mnt/windows/Users/glenda/ollama/models";
     environmentVariables = {
       OLLAMA_NUM_PARALLEL = "1";
@@ -17,6 +17,10 @@
   systemd.services = {
     ollama = {
       serviceConfig = {
+        # ntfs3 stores Linux ownership on disk, so run as the user who owns the model directory
+        DynamicUser = lib.mkForce false;
+        User = "puppy";
+        Group = "users";
         ReadWritePaths = [
           "/mnt/windows/Users/glenda/ollama"
         ];
