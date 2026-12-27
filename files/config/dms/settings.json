@@ -6,7 +6,7 @@
   "matugenScheme": "scheme-tonal-spot",
   "runUserMatugenTemplates": true,
   "matugenTargetMonitor": "",
-  "popupTransparency": 1,
+  "popupTransparency": 0.9,
   "widgetBackgroundColor": "sch",
   "widgetColorMode": "default",
   "niriLayoutGapsOverride": -1,
@@ -162,10 +162,10 @@
       "cursorHideTimeout": 0
     }
   },
-  "fontFamily": "DejaVu Sans Mono",
-  "monoFontFamily": "DejaVu Sans Mono",
+  "fontFamily": "Google Sans Flex Medium",
+  "monoFontFamily": "Google Sans Flex",
   "fontWeight": 400,
-  "fontScale": 1.3,
+  "fontScale": 1.4,
   "notepadUseMonospace": true,
   "notepadFontFamily": "",
   "notepadFontSize": 16,
@@ -188,7 +188,7 @@
   "batterySuspendBehavior": 0,
   "batteryProfileName": "",
   "batteryChargeLimit": 100,
-  "lockBeforeSuspend": false,
+  "lockBeforeSuspend": true,
   "loginctlLockIntegration": true,
   "fadeToLockEnabled": true,
   "fadeToLockGracePeriod": 5,
@@ -225,8 +225,8 @@
   "enableFprint": false,
   "maxFprintTries": 15,
   "lockScreenInactiveColor": "#000000",
-  "notificationTimeoutLow": 5000,
-  "notificationTimeoutNormal": 5000,
+  "notificationTimeoutLow": 3000,
+  "notificationTimeoutNormal": 3000,
   "notificationTimeoutCritical": 0,
   "notificationCompactMode": false,
   "notificationPopupPosition": 0,
@@ -268,7 +268,9 @@
   "updaterCustomCommand": "",
   "updaterTerminalAdditionalParams": "",
   "displayNameMode": "system",
-  "screenPreferences": {},
+  "screenPreferences": {
+    "wallpaper": []
+  },
   "showOnLastDisplay": {},
   "barConfigs": [
     {
@@ -535,9 +537,18 @@
           "enabled": true
         },
         {
+          "id": "spacer",
+          "enabled": true,
+          "size": 5
+        },
+        {
           "enabled": true,
           "id": "systemTray",
-          "trayUseInlineExpansion": false
+          "trayUseInlineExpansion": false,
+          "trayIconSpacing": 0,
+          "overflowPriority": 0,
+          "overflowMode": "section",
+          "trayMaxVisibleItems": 20
         },
         {
           "enabled": true,
@@ -551,7 +562,7 @@
       "spacing": 0,
       "innerPadding": 2,
       "bottomGap": 0,
-      "transparency": 0.75,
+      "transparency": 0.8,
       "widgetTransparency": 1,
       "squareCorners": true,
       "noBackground": true,
@@ -595,7 +606,7 @@
       "islandFloating": false,
       "islandPlacement": "edge",
       "islandCompactThickness": 35,
-      "islandHomeClockDisplay": "time",
+      "islandHomeClockDisplay": "both",
       "islandSatellitesEnabled": true,
       "islandHomeLayout": [
         {
@@ -650,7 +661,25 @@
       "islandBatteryStyle": "duo",
       "islandHomeStatusContent": "battery",
       "islandHomeVolumeDisplay": "both",
-      "widgetPadding": 8
+      "widgetPadding": 8,
+      "islandRoutePowerMenu": "island",
+      "islandInteractionMode": "click",
+      "islandNotificationPopups": true,
+      "islandUseOverlayLayer": false,
+      "islandSpringMass": 1,
+      "islandSpringStiffness": 560,
+      "islandSpringDamping": 37,
+      "islandRouteLauncher": "follow",
+      "islandPalette": "default",
+      "islandHighContrast": false,
+      "iconScale": 1,
+      "barInsetPadding": -1,
+      "batteryColorMode": "level",
+      "islandHomeCompactTight": false,
+      "islandRouteControlCenter": "island",
+      "islandRouteNotificationCenter": "island",
+      "islandRouteClipboard": "island",
+      "surfaceColor": "default"
     },
     {
       "id": "dot1798390574664",
@@ -1166,14 +1195,42 @@
   "generateThemeAtStartup": false,
   "interfaceStyle": "expressive",
   "density": "comfortable",
-  "blurLayerOutlineOpacity": 0,
+  "blurLayerOutlineOpacity": 0.4,
   "blurBorderEnabled": false,
-  "blurBorderOpacity": 0.73,
+  "blurBorderOpacity": 1,
   "radiusMode": "scale",
-  "displayFontFamily": "DejaVu Sans Mono",
+  "displayFontFamily": "Google Sans Flex",
   "springBounce": 2,
   "motionEffect": 0,
   "enableRippleEffects": true,
   "dankLauncherV2Size": "compact",
-  "launcherEnterAction": "launch"
+  "launcherEnterAction": "launch",
+  "notificationPopupBodyInvokesAction": false,
+  "notificationDedupeEnabled": true,
+  "notificationShowTimeoutBar": true,
+  "avatarRing": "primary",
+  "lockScreenFontFamily": "DejaVu Sans Mono",
+  "appPickerViewMode": "grid",
+  "showWeekNumber": false,
+  "firstDayOfWeek": 1,
+  "updaterIntervalSeconds": 0,
+  "animationDuration": 250,
+  "textRenderType": 0,
+  "foregroundLayerTransparency": 0.9,
+  "m3ElevationEnabled": true,
+  "m3ElevationIntensity": 12,
+  "m3ElevationOpacity": 30,
+  "m3ElevationColorMode": "default",
+  "scrollbarsEnabled": false,
+  "notificationRules": [
+    {
+      "enabled": true,
+      "field": "appName",
+      "pattern": "Spotify",
+      "matchType": "exact",
+      "action": "mute",
+      "urgency": "default",
+      "bypassDnd": false
+    }
+  ]
 }

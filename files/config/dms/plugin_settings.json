@@ -12,23 +12,7 @@
   },
   "dankActions": {
     "enabled": true,
-    "variants": [
-      {
-        "icon": "terminal",
-        "displayText": "",
-        "displayCommand": "~/.scripts/record.sh status",
-        "clickCommand": "~/.scripts/record.sh toggle",
-        "middleClickCommand": "",
-        "rightClickCommand": "",
-        "updateInterval": 0,
-        "showIcon": true,
-        "showText": true,
-        "visibilityCommand": "",
-        "visibilityInterval": 0,
-        "id": "variant_1769772876070",
-        "name": "Record"
-      }
-    ]
+    "variants": []
   },
   "appShortcut": {
     "enabled": false
@@ -43,7 +27,7 @@
     "enabled": true,
     "useFlagIcon": true,
     "notifyOnIPChange": false,
-    "displayMode": "icon",
+    "displayMode": "country",
     "privacyDefault": false
   },
   "emojiLauncher": {
@@ -56,7 +40,7 @@
     "enabled": true,
     "usePopout": false,
     "popoutLayout": "grid",
-    "startExpanded": true,
+    "startExpanded": false,
     "autoExpand": false,
     "widgetSelectionMode": "whitelist",
     "widgetWhitelist": [
@@ -68,14 +52,16 @@
       "systemTray",
       "diskUsage",
       "claudeCodeUsage",
-      "ipIndicator"
+      "ipIndicator",
+      "spacer"
     ],
     "ipcCommandsExpanded": true,
     "autoCollapse": false,
     "showRegionPreview": false,
     "hideIconPillWhenCollapsed": true,
     "hideIconPillWhenExpanded": true,
-    "hideCount": 0
+    "hideCount": 0,
+    "extendedTrigger": true
   },
   "wallhavenCarousel": {
     "enabled": true,

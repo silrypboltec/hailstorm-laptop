@@ -16,12 +16,12 @@
     "dankActions": {
       "repo": "https://github.com/AvengeMedia/dms-plugins",
       "path": "DankActions",
-      "commit": "8721d2b15303006a670d24ea4f92d50bf601260c"
+      "commit": "6ce8fb82a0df080cc927eef9140e2711b64ef6ea"
     },
     "dankBatteryAlerts": {
       "repo": "https://github.com/AvengeMedia/dms-plugins",
       "path": "DankBatteryAlerts",
-      "commit": "8721d2b15303006a670d24ea4f92d50bf601260c"
+      "commit": "6ce8fb82a0df080cc927eef9140e2711b64ef6ea"
     },
     "emojiLauncher": {
       "repo": "https://github.com/devnullvoid/dms-emoji-launcher",
@@ -30,12 +30,12 @@
     "hiddenBar": {
       "repo": "https://github.com/hthienloc/dms-plugins",
       "path": "hiddenBar",
-      "commit": "aa909d79ad0dfe70c39a02d836aa96b32e483abc"
+      "commit": "e43131f2137bc29334352be997f7dba7204ff69b"
     },
     "ipIndicator": {
       "repo": "https://github.com/hthienloc/dms-plugins",
       "path": "ipIndicator",
-      "commit": "aa909d79ad0dfe70c39a02d836aa96b32e483abc"
+      "commit": "e43131f2137bc29334352be997f7dba7204ff69b"
     },
     "powerOptions": {
       "repo": "https://github.com/Nazahim/PowerOptions",
