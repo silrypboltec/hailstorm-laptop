@@ -1,0 +1,54 @@
+{
+  "lockfileVersion": 1,
+  "plugins": {
+    "appShortcut": {
+      "repo": "https://github.com/oabragh/AppShortcut",
+      "commit": "373400a84e40b0fb73d6c809ea33c425b529c35f"
+    },
+    "claudeCodeUsage": {
+      "repo": "https://github.com/titeya/dms-claudecode",
+      "commit": "d83dd137ee68480b85c733f5920fa24e6f9904b5"
+    },
+    "commandRunner": {
+      "repo": "https://github.com/devnullvoid/dms-command-runner",
+      "commit": "15975a120e36788b072bfee43ebe3edff1502f4f"
+    },
+    "dankActions": {
+      "repo": "https://github.com/AvengeMedia/dms-plugins",
+      "path": "DankActions",
+      "commit": "8721d2b15303006a670d24ea4f92d50bf601260c"
+    },
+    "dankBatteryAlerts": {
+      "repo": "https://github.com/AvengeMedia/dms-plugins",
+      "path": "DankBatteryAlerts",
+      "commit": "8721d2b15303006a670d24ea4f92d50bf601260c"
+    },
+    "emojiLauncher": {
+      "repo": "https://github.com/devnullvoid/dms-emoji-launcher",
+      "commit": "cd7bbba76c0d9b8da65337de5125659846e1ce5c"
+    },
+    "hiddenBar": {
+      "repo": "https://github.com/hthienloc/dms-plugins",
+      "path": "hiddenBar",
+      "commit": "aa909d79ad0dfe70c39a02d836aa96b32e483abc"
+    },
+    "ipIndicator": {
+      "repo": "https://github.com/hthienloc/dms-plugins",
+      "path": "ipIndicator",
+      "commit": "aa909d79ad0dfe70c39a02d836aa96b32e483abc"
+    },
+    "powerOptions": {
+      "repo": "https://github.com/Nazahim/PowerOptions",
+      "commit": "95fa7949fd9614a21bcc7a14ff8cc917a7208cf8"
+    },
+    "sessionPower": {
+      "repo": "https://github.com/ronmurphy/dms-contrib",
+      "path": "SessionPowerMenu",
+      "commit": "ca7d321538cd83915ee0c8256b5f8a3b908f938e"
+    },
+    "wallhavenCarousel": {
+      "repo": "https://github.com/alicercedigital/wallhaven-carousel",
+      "commit": "a2f61b2d0bfa6fb569cabb40d479c957111a5be7"
+    }
+  }
+}

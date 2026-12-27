@@ -194,11 +194,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798380524,
-        "narHash": "sha256-RmZdStdeiqkWVAHhbe0N1lJnUf0IXBRNNkgRHSHpjRI=",
+        "lastModified": 1798392171,
+        "narHash": "sha256-Ss/YeOgDII6ymhGOBu9Y6IGUL5X9cmC2wbDclQNhjqA=",
         "owner": "silrypboltec",
         "repo": "Durios",
-        "rev": "d1b5e3927bb37dc797fbf0d93bf2213509f78132",
+        "rev": "d0f6524e98447e35745e7c22e9c34184518582fa",
         "type": "github"
       },
       "original": {

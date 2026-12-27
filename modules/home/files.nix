@@ -119,15 +119,18 @@ in
       "lainGruvbox.jpg"
       "nixosAnime.png"
       "fuwamoco.jpg"
-      "guix_wp_01.svg"
-      "guix_wp_02.svg"
-      "guix_wp_01.png"
-      "guix_wp_02.png"
+      "AsukaLangley01.png"
+      "AsukaLangley02.png"
+      "AsukaLangley03.jpg"
+      "Evangelion01.jpg"
+      "Texhnolyze01.jpg"
+      "Texhnolyze02.jpg"
     ]
     # Emacs Functions
     // link ".nixmacs/config" (files + "/emacs") [
       "copy-region-to-wl-copy.el"
       "uniq-lines.el"
+      "region-words-to-csv.el"
     ]
     # Shell functions, sourced by zsh (see files/config/zsh/shellInit.zsh)
     // link ".scripts/shell" scripts [

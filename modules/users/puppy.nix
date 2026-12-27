@@ -122,7 +122,7 @@ let
     rofimoji
     fuzzel
     sherlock-launcher
-    mako
+    # mako
     foot
     marker
     gradia

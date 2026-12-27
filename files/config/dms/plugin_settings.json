@@ -1,0 +1,426 @@
+{
+  "dankBatteryAlerts": {
+    "enabled": true,
+    "criticalThreshold": 30,
+    "warningThreshold": 50
+  },
+  "powerOptions": {
+    "enabled": true
+  },
+  "sessionPower": {
+    "enabled": true
+  },
+  "dankActions": {
+    "enabled": true,
+    "variants": [
+      {
+        "icon": "terminal",
+        "displayText": "",
+        "displayCommand": "~/.scripts/record.sh status",
+        "clickCommand": "~/.scripts/record.sh toggle",
+        "middleClickCommand": "",
+        "rightClickCommand": "",
+        "updateInterval": 0,
+        "showIcon": true,
+        "showText": true,
+        "visibilityCommand": "",
+        "visibilityInterval": 0,
+        "id": "variant_1769772876070",
+        "name": "Record"
+      }
+    ]
+  },
+  "appShortcut": {
+    "enabled": false
+  },
+  "commandRunner": {
+    "enabled": true
+  },
+  "claudeCodeUsage": {
+    "enabled": true
+  },
+  "ipIndicator": {
+    "enabled": true,
+    "useFlagIcon": true,
+    "notifyOnIPChange": false,
+    "displayMode": "icon",
+    "privacyDefault": false
+  },
+  "emojiLauncher": {
+    "enabled": true
+  },
+  "widgetGroup": {
+    "enabled": true
+  },
+  "hiddenBar": {
+    "enabled": true,
+    "usePopout": false,
+    "popoutLayout": "grid",
+    "startExpanded": true,
+    "autoExpand": false,
+    "widgetSelectionMode": "whitelist",
+    "widgetWhitelist": [
+      "cpuUsage",
+      "memUsage",
+      "clipboard",
+      "battery",
+      "notificationButton",
+      "systemTray",
+      "diskUsage",
+      "claudeCodeUsage",
+      "ipIndicator"
+    ],
+    "ipcCommandsExpanded": true,
+    "autoCollapse": false,
+    "showRegionPreview": false,
+    "hideIconPillWhenCollapsed": true,
+    "hideIconPillWhenExpanded": true,
+    "hideCount": 0
+  },
+  "wallhavenCarousel": {
+    "enabled": true,
+    "folder": "~/Pictures/WallhavenCarousel",
+    "favorites": [
+      "wallhaven-pkgkkp.png",
+      "wallhaven-wyyzyp.jpg",
+      "wallhaven-95j9v1.jpg",
+      "wallhaven-9oegmw.jpg",
+      "wallhaven-3q6m6y.png",
+      "wallhaven-95wryk.jpg",
+      "wallhaven-z8dvvj.jpg",
+      "wallhaven-d6z28l.jpg",
+      "wallhaven-xelyx3.jpg",
+      "wallhaven-wqm2e6.jpg",
+      "wallhaven-x1pqg3.png",
+      "wallhaven-p2y6zm.png",
+      "wallhaven-k92y5q.png",
+      "wallhaven-k8room.jpg",
+      "wallhaven-5yjl89.png",
+      "wallhaven-qrv9q5.jpg",
+      "wallhaven-yqqokd.png",
+      "wallhaven-7jgm73.png",
+      "wallhaven-p91rw9.png",
+      "wallhaven-7jlkdv.jpg",
+      "wallhaven-1qreyv.png",
+      "wallhaven-jevv8m.jpg",
+      "wallhaven-3q2ol3.jpg",
+      "wallhaven-oxo6x7.jpg",
+      "wallhaven-yq256l.jpg",
+      "wallhaven-v999vp.png",
+      "wallhaven-gwxzx3.jpg",
+      "wallhaven-j8l6gw.jpg"
+    ],
+    "tags": {
+      "wallhaven-95j9v1.jpg": [
+        "Zero Two (Darling in the FranXX)",
+        "Darling in the FranXX",
+        "anime girls"
+      ],
+      "wallhaven-mlom21.png": [
+        "sasamisable",
+        "Tachibana Hinano",
+        "Virtual eSports Project (VSPO!)",
+        "Virtual Youtuber",
+        "classroom",
+        "schoolgirl",
+        "pink hair",
+        "brunette",
+        "thighs",
+        "scrunchy",
+        "petals",
+        "skirt"
+      ],
+      "wallhaven-pkgkkp.png": [
+        "anime",
+        "eyes",
+        "closeup",
+        "anime girls",
+        "reflection",
+        "sunset",
+        "artwork",
+        "Arttssam",
+        "looking at viewer",
+        "sky",
+        "eyelashes",
+        "clouds"
+      ],
+      "wallhaven-wyyzyp.jpg": [
+        "anime",
+        "anime girls",
+        "pale",
+        "Esdeath (Akame Ga Kill!)",
+        "dark background",
+        "Akame ga Kill!",
+        "artwork"
+      ],
+      "wallhaven-9oegmw.jpg": [
+        "SushiSpin",
+        "Genshin Impact",
+        "Sandrone (Genshin Impact)",
+        "Fischl (Genshin Impact)",
+        "Hu Tao (Genshin Impact)",
+        "Furina (Genshin Impact)",
+        "armpits",
+        "selfies",
+        "text",
+        "hair between eyes",
+        "English",
+        "looking at viewer"
+      ],
+      "wallhaven-3q6m6y.png": [
+        "anime girls",
+        "Hiroki Ree",
+        "original characters",
+        "simple background",
+        "solo",
+        "brown eyes",
+        "looking away",
+        "pink background",
+        "gloves",
+        "two tone hair",
+        "weapon",
+        "headphones"
+      ],
+      "wallhaven-95wryk.jpg": [
+        "T-shirt",
+        "laptop",
+        "server",
+        "night",
+        "wires",
+        "desk",
+        "speakers",
+        "condensation",
+        "window",
+        "original characters",
+        "chair",
+        "sweatpants"
+      ],
+      "wallhaven-d6z28l.jpg": [
+        "cyberpunk",
+        "industrial",
+        "urban",
+        "internet",
+        "grunge",
+        "melancholic",
+        "power lines",
+        "birds",
+        "technology",
+        "Serial Experiments Lain",
+        "Lain Iwakura",
+        "short hair"
+      ],
+      "wallhaven-xelyx3.jpg": [
+        "Serial Experiments Lain",
+        "Lain Iwakura",
+        "anime girls",
+        "clouds",
+        "traffic lights",
+        "street",
+        "looking at viewer",
+        "poles",
+        "power lines",
+        "road",
+        "highway",
+        "grass"
+      ],
+      "wallhaven-z8dvvj.jpg": [
+        "Lain Iwakura",
+        "cyber",
+        "cyberpunk",
+        "Serial Experiments Lain",
+        "wires",
+        "4K",
+        "anime girls"
+      ],
+      "wallhaven-wqm2e6.jpg": [
+        "anime girls",
+        "anime",
+        "city",
+        "car",
+        "house",
+        "digital art",
+        "Lain Iwakura",
+        "Serial Experiments Lain"
+      ],
+      "wallhaven-x1pqg3.png": [
+        "Kagerou Project",
+        "Mekakucity  Actors",
+        "anime girls",
+        "Enomoto Takane",
+        "anime"
+      ],
+      "wallhaven-k92y5q.png": [
+        "anime",
+        "anime girls",
+        "Kagerou Project",
+        "Enomoto Takane",
+        "cyan hair",
+        "miniskirt",
+        "panties",
+        "thigh-highs",
+        "black stockings"
+      ],
+      "wallhaven-p2y6zm.png": [
+        "Kagerou Project",
+        "Mekakucity  Actors",
+        "anime girls",
+        "Enomoto Takane",
+        "anime"
+      ],
+      "wallhaven-k8room.jpg": [
+        "Nyte_Tyde",
+        "Kasane Teto",
+        "twintails",
+        "closed mouth",
+        "hair between eyes",
+        "smiling",
+        "drill hair",
+        "red eyes",
+        "redhead",
+        "long sleeves",
+        "witch's broom",
+        "long hair"
+      ],
+      "wallhaven-5yjl89.png": [
+        "anime",
+        "Evangelion: 1.0 You Are (Not) Alone",
+        "Asuka Langley Soryu"
+      ],
+      "wallhaven-qrv9q5.jpg": [
+        "Makima (Chainsaw Man)",
+        "anime"
+      ],
+      "wallhaven-7jgm73.png": [
+        "anime",
+        "Chainsaw Man",
+        "Power (Chainsaw Man)",
+        "Vinxent",
+        "long hair",
+        "blonde",
+        "looking at viewer",
+        "high-angle",
+        "tongue out",
+        "red background",
+        "demoness",
+        "horns"
+      ],
+      "wallhaven-p91rw9.png": [
+        "Power (Chainsaw Man)",
+        "minimalism",
+        "anime girls",
+        "Chainsaw Man",
+        "centered",
+        "simple background",
+        "smiling",
+        "dark background",
+        "sitting",
+        "hair between eyes",
+        "blonde",
+        "yellow eyes"
+      ],
+      "wallhaven-yqqokd.png": [
+        "Chainsaw Man",
+        "anime",
+        "Power (Chainsaw Man)",
+        "looking at viewer",
+        "blonde",
+        "symbol-shaped pupils",
+        "sky",
+        "hair between eyes",
+        "horns",
+        "yellow eyes",
+        "open mouth",
+        "anime screenshot"
+      ],
+      "wallhaven-7jlkdv.jpg": [
+        "ikki0773",
+        "Pixiv",
+        "Hololive",
+        "Mori Calliope",
+        "anime girls",
+        "pink hair",
+        "standing",
+        "Virtual Youtuber",
+        "Hololive English",
+        "dress",
+        "low-angle",
+        "black dress"
+      ],
+      "wallhaven-1qreyv.png": [
+        "Hakos Baelz",
+        "Hololive",
+        "video game art",
+        "anime girls",
+        "digital art",
+        "film grain",
+        "QualiArts, Inc.",
+        "smiling",
+        "multi-colored hair",
+        "2D",
+        "Virtual Youtuber",
+        "twintails"
+      ],
+      "wallhaven-jevv8m.jpg": [
+        "QualiArts, Inc.",
+        "Hololive",
+        "anime girls",
+        "digital art",
+        "2D",
+        "video game art",
+        "Mococo Abyssgard",
+        "smiling",
+        "one eye closed",
+        "blushing",
+        "Virtual Youtuber",
+        "bent over"
+      ],
+      "wallhaven-3q2ol3.jpg": [
+        "anime girls",
+        "closed eyes",
+        "Neon Genesis Evangelion",
+        "blue background",
+        "clear sky",
+        "birds",
+        "simple background",
+        "eliza_804",
+        "open arms",
+        "long hair",
+        "orange hair",
+        "headgear"
+      ],
+      "wallhaven-oxo6x7.jpg": [
+        "Neon Genesis Evangelion",
+        "plugsuit",
+        "Asuka Langley Soryu",
+        "anime"
+      ],
+      "wallhaven-v999vp.png": [
+        "anime",
+        "anime girls",
+        "Neon Genesis Evangelion",
+        "Asuka Langley Soryu"
+      ],
+      "wallhaven-yq256l.jpg": [
+        "Neon Genesis Evangelion",
+        "Ikari Shinji",
+        "Asuka Langley Soryu"
+      ],
+      "wallhaven-gwxzx3.jpg": [
+        "Texhnolyze",
+        "anime",
+        "manga"
+      ],
+      "wallhaven-j8l6gw.jpg": [
+        "Neon Genesis Evangelion",
+        "anime girls",
+        "Asuka Langley Soryu"
+      ]
+    },
+    "topRange": "1y"
+  },
+  "dankMullvadVpn": {
+    "enabled": true,
+    "showLocation": false,
+    "language": "en"
+  }
+}

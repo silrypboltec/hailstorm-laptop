@@ -17,10 +17,10 @@ in
     enable = true;
     targets.firefox.enable = true;
     image = pkgs.fetchurl {
-      url = "https://codeberg.org/nixpup/NixOS/raw/branch/main/Pictures/gruvbox_pokemon_marnie_wp_dark.png";
+      url = "https://raw.githubusercontent.com/silrypboltec/hailstorm-laptop/refs/heads/main/files/pictures/Texhnolyze01.jpg";
       hash = "sha256-cTjyUMHIUMthaCgBITifu34b2+QavX8O8nV/kfuFC/A=";
     };
-    base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-dark-medium.yaml";
+    base16Scheme = ../../files/config/stylix/schemes/base16/naitre-dark.yaml;
     opacity = {
       terminal = 0.95;
       popups = 1.0;

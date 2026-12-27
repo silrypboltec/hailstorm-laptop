@@ -1,0 +1,21 @@
+system: "base16"
+name: "naitre"
+aithor: "narraty (https://github.com/silrypboltec)"
+variant: "dark"
+palette:
+  base00: "#13140d" # ----
+  base01: "#42433a" # ---
+  base02: "#434b05" # --
+  base03: "#42433a" # -
+  base04: "#d5d7ca" # +
+  base05: "#e5e3d6" # ++
+  base06: "#f9ffd1" # +++
+  base07: "#fefff8" # ++++
+  base08: "#eb7b6a" # red
+  base09: "#ffac9f" # orange
+  base0A: "#ffea72" # yellow
+  base0B: "#71cd66" # green
+  base0C: "#c3cd7c" # aqua/cyan
+  base0D: "#b7c266" # blue
+  base0E: "#434b05" # purple
+  base0F: "#f6ffb8" # brown
