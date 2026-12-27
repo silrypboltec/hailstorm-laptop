@@ -17,15 +17,16 @@ let
 in
 {
   # Programs that start with NaitreHUD, included by config.AKUTEN and config.conf
+  # Old Autostart Commands:
+  #   exec-once=island toggle
+  #   exec-once=island reserve
   xdg.configFile."naitre/session.conf".text = ''
     exec-once=${sessionBootstrap}
     exec-once=nixmacs-wayland --fg-daemon
-    exec-once=island toggle
     exec-once=wl-paste --watch cliphist store
     exec-once=dex --autostart environment naitre
     exec-once=gammastep -l 52.520008:13.404954 -t 4000:4000
     exec-once=sway-audio-idle-inhibit
-    exec-once=island reserve
     exec=xwayland-satellite :0
   '';
   wayland = {

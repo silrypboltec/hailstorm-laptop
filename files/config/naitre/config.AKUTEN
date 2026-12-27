@@ -1,0 +1,379 @@
+;; AKUTEN 1
+# NaitreHUD
+
+My settings for NaitreHUD. Only the `!:` parts count, everything else is a note.
+All options, actions and rules are explained in AKUTEN.md of the NaitreHUD repository.
+
+## Variables
+A name without a dot is yours to choose. Write it as $terminal further down.
+
+- Terminal: !:=terminal=kitty=:!
+- Browser: !:=browser=brave=:!
+- Accent color: !:=accent=#C8D184=:!
+
+## Other files
+Home Manager writes these, see `/etc/nixos/modules/home/desktops.nix`. The programs that
+start with NaitreHUD are in `session.conf`, the others hold the keys of the scripts:
+Super + a (pavucontrol), Super + f (vicinae run) and Alt + Shift + x (exit).
+
+!:.include=~/.config/naitre/session.conf, ~/.config/naitre/exit.conf.:!
+
+## Environment
+!:=env.DISPLAY=:0=:!
+!:=env.XDG_CURRENT_DESKTOP=naitre=:!
+!:=env.XDG_SESSION_TYPE=wayland=:!
+!:=env.QT_QPA_PLATFORM=wayland=:!
+!:=env.QT_QPA_PLATFORMTHEME=qt5ct=:!
+!:=env.QT_WAYLAND_DISABLE_WINDOWDECORATION=1=:!
+!:=env.MOZ_ENABLE_WAYLAND=1=:!
+!:=env.NIXOS_OZONE_WL=1=:!
+!:=env.ELECTRON_OZONE_PLATFORM_HINT=wayland=:!
+!:=env.OZONE_PLATFORM=wayland=:!
+!:=env.GDK_BACKEND=wayland=:!
+!:=env.WINDOW_MANAGER=naitre=:!
+!:=env.SDL_VIDEODRIVER=wayland=:!
+!:=env._JAVA_AWT_WM_NONREPARENTING=1=:!
+
+## Keyboard, mouse and touchpad
+!:=keyboard.layout=us(altgr-intl)=:!
+!:.keyboard.options=caps:ctrl_modifier, ctrl:swapcaps.:!
+!:=keyboard.repeat.rate=25=:!
+!:=keyboard.repeat.delay=600=:!
+!:=keyboard.numlock=off=:!
+
+Speed goes from -1.0 to 1.0, and the acceleration is `flat` or `adaptive`.
+!:=pointer.accel=flat=:!
+!:=pointer.speed=0=:!
+!:=pointer.left.handed=off=:!
+!:=pointer.middle.emulation=off=:!
+!:=pointer.scroll.speed=0.5=:!
+!:=pointer.scroll.bind.delay=100=:!
+!:=mouse.natural.scroll=off=:!
+
+!:=touchpad.enable=on=:!
+!:=touchpad.tap=on=:!
+!:=touchpad.tap.drag=on=:!
+!:=touchpad.tap.drag.lock=on=:!
+!:=touchpad.natural.scroll=on=:!
+!:=touchpad.while.typing=off=:!
+!:=touchpad.swipe.threshold=1=:!
+
+!:< pointers:devices
+  Synaptics TM2722-001 -> accel=flat, speed=0
+  Logitech Wireless Mouse MX Master -> accel=flat, speed=-0.6
+  TPPS/2 IBM TrackPoint -> accel=flat, speed=0
+>:!
+
+## Focus and cursor
+!:=focus.follows.cursor=on=:!
+!:=focus.on.activate=on=:!
+!:=focus.across.monitors=off=:!
+!:=focus.across.workspaces=off=:!
+!:=cursor.follows.focus=on=:!
+!:=cursor.size=24=:!
+!:=system.idle.inhibit.hidden=off=:!
+
+## Appearance
+!:=border.width=2=:!
+!:=border.radius=10=:!
+!:=border.when.single=on=:!
+!:=border.radius.when.single=on=:!
+!:=opacity.focused=1.0=:!
+!:=opacity.unfocused=0.8=:!
+!:=prompt.titlebar=on=:!
+
+!:=gaps.inner.horizontal=5=:!
+!:=gaps.inner.vertical=5=:!
+!:=gaps.outer.horizontal=10=:!
+!:=gaps.outer.vertical=10=:!
+!:=gaps.smart=off=:!
+
+!:=color.background=#201b14=:!
+!:=color.border=#1d1f21=:!
+!:=color.focused=$accent=:!
+!:=color.maximized=#ff2a54=:!
+!:=color.urgent=#ad401f=:!
+!:=color.scratchpad=#516c93=:!
+!:=color.global=#b153a7=:!
+!:=color.overlay=#14a57c=:!
+!:=color.shadow=#000000ff=:!
+
+!:=blur.enable=on=:!
+!:=blur.layers=on=:!
+!:=blur.optimized=on=:!
+!:=blur.passes=5=:!
+!:=blur.radius=0=:!
+!:=blur.noise=0.02=:!
+!:=blur.brightness=0.9=:!
+!:=blur.contrast=0.9=:!
+!:=blur.saturation=1.2=:!
+
+!:=shadow.enable=on=:!
+!:=shadow.layers=off=:!
+!:=shadow.floating.only=on=:!
+!:=shadow.size=10=:!
+!:=shadow.blur=15=:!
+!:=shadow.x=0=:!
+!:=shadow.y=0=:!
+
+## Animations
+Windows open and close with `slide`, `zoom`, `fade` or `none`. Durations are in milliseconds.
+!:=animation.enable=on=:!
+!:=animation.open=slide=:!
+!:=animation.close=zoom=:!
+!:=animation.fade.in=on=:!
+!:=animation.fade.out=on=:!
+!:=animation.fade.in.opacity=0.5=:!
+!:=animation.fade.out.opacity=0.8=:!
+!:=animation.zoom.start=0.3=:!
+!:=animation.zoom.end=0.1=:!
+!:=animation.workspace.direction=horizontal=:!
+!:=animation.layer.enable=on=:!
+
+!:=animation.duration.move=500=:!
+!:=animation.duration.open=400=:!
+!:=animation.duration.close=250=:!
+!:=animation.duration.focus=0=:!
+!:=animation.duration.workspace=350=:!
+
+!:.animation.curve.move=0.46, 1.0, 0.29, 1.:!
+!:.animation.curve.open=0.46, 1.0, 0.29, 1.:!
+!:.animation.curve.close=0.08, 0.92, 0, 1.:!
+!:.animation.curve.focus=0.46, 1.0, 0.29, 1.:!
+!:.animation.curve.workspace=0.46, 1.0, 0.29, 1.:!
+!:.animation.curve.fade.in=0.46, 1.0, 0.29, 1.:!
+!:.animation.curve.fade.out=0.5, 0.5, 0.5, 0.5.:!
+
+## Layouts
+!:=scroller.margin=20=:!
+!:=scroller.width=0.8=:!
+!:=scroller.width.when.single=1.0=:!
+!:.scroller.presets=0.25, 0.33, 0.5, 0.66, 0.8, 1.0.:!
+!:=scroller.focus.center=off=:!
+!:=scroller.prefer.center=off=:!
+!:=scroller.focus.edge=on=:!
+!:=scroller.stack.loop=on=:!
+
+!:=master.new=on=:!
+!:=master.size=0.55=:!
+!:=master.count=1=:!
+
+!:=overview.tab=off=:!
+!:=overview.corner=off=:!
+!:=overview.corner.size=10=:!
+!:=overview.gaps.inner=5=:!
+!:=overview.gaps.outer=30=:!
+
+!:=scratchpad.width=0.8=:!
+!:=scratchpad.height=0.9=:!
+!:=snap.enable=on=:!
+!:=snap.distance=30=:!
+!:=drag.to.tile=on=:!
+
+!:< layouts:workspaces
+  ;; scroller, tile, grid, monocle, deck, center_tile, right_tile, tgmix, infinite,
+  ;; vertical_scroller, vertical_tile, vertical_grid, vertical_deck
+  1..7 -> layout=scroller
+  8    -> layout=vertical_scroller
+  9    -> layout=infinite
+>:!
+
+!:< screens:monitors
+  eDP-1 -> size=1920x1080@60, x=0, y=0, scale=1
+>:!
+
+## Keys
+!:< programs:keys
+  Alt + Shift + Return -> run $terminal
+  Alt + Return         -> run $terminal -e fish --private
+  Alt + Ctrl + Return  -> run alacritty --config-file $HOME/.config/alacritty/private.toml --title private --class private -e fish --private
+
+  Alt + d         -> run $browser
+  Alt + Shift + d -> run firefox --private-window
+
+  Alt + v                  -> run codium
+  Alt + Shift + v          -> run codium
+  Alt + Shift + e          -> run nixmacs-wayland
+  Super + Shift + e        -> run emacsclient -c
+  Super + e                -> run dolphin --new-window
+  Super + Shift + Ctrl + e -> run $terminal yazi
+  Super + t                -> run marker
+  Super + a                -> run GSK_RENDERER=gl pavucontrol
+  Alt + Shift + r -> reload
+>:!
+
+!:< launchers:keys
+  Alt + f           -> run vicinae open
+  Alt + Ctrl + f    -> run ~/.scripts/dmenu.sh
+  Super + Ctrl + f  -> run wofi --show drun -I
+  ;; this one also toggles fake fullscreen, see windows
+  Super + f         -> run wofi --show run
+>:!
+
+!:< shell:keys
+  ;; bar, lock screen and the like
+  Super + l         -> run dms ipc call lock lock
+  Super + n         -> run dms ipc call notepad toggle
+  Super + s         -> run dms ipc call spotlight toggle
+  Super + w         -> run dms ipc call wallhavenCarousel toggle
+  Super + b         -> run dms ipc bar toggle index 0
+  Super + Shift + b -> run ~/Geex/files/scripts/waybar.sh
+  Alt + b           -> run island reserve
+  Super + Ctrl + w  -> run ~/.scripts/old/mpvpaper.sh
+  Super + d         -> run ~/.scripts/wlr-randr-laptop.sh
+>:!
+
+!:< tools:keys
+  Alt + a         -> run hud-msg cell 'capture(region)'
+  Alt + Ctrl + a  -> run flameshot gui
+  Alt + Shift + w -> run wayscriber -a
+  Super + c       -> run hyprpicker --autocopy --format=hex --scale=10 --radius=300
+  Super + k       -> run wl-kbptr
+  Super + r       -> run ~/.scripts/shiftRightClick.sh
+>:!
+
+!:< media:keys
+  XF86AudioMute         -> run wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+  XF86AudioMicMute      -> run wpctl set-volume @DEFAULT_AUDIO_SINK@ 150%
+  XF86AudioLowerVolume  -> run wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+  XF86AudioRaiseVolume  -> run wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+  XF86MonBrightnessUp   -> run brightnessctl set 5%+
+  XF86MonBrightnessDown -> run brightnessctl set 5%-
+  XF86Display           -> run brightnessctl set 50%
+>:!
+
+!:< laptop:lid
+  close -> run dms ipc call lock lock
+>:!
+
+!:< focusing:keys
+  Alt + Left        -> focus left
+  Alt + Right       -> focus right
+  Alt + Up          -> focus up
+  Alt + Down        -> focus down
+  Alt + Shift + Tab -> focus next
+
+  ;; for a second monitor. main.conf had these on Ctrl + Alt + Shift, which moves windows
+  ;; Super + Shift + Left  -> focus monitor left
+  ;; Super + Shift + Right -> focus monitor right
+>:!
+
+!:< windows:keys
+  Alt + Shift + q -> close
+
+  Alt + Shift + Left  -> swap left
+  Alt + Shift + Right -> swap right
+  Alt + Shift + Up    -> swap up
+  Alt + Shift + Down  -> swap down
+
+  Alt + g             -> toggle global
+  Alt + Shift + Space -> toggle floating
+  Alt + Shift + a     -> toggle maximized
+  Alt + Shift + f     -> toggle fullscreen
+  Super + Shift + f   -> toggle fake fullscreen
+  Super + o           -> toggle overlay
+  Super + i           -> minimize
+  Super + Shift + i   -> restore
+  Super + Ctrl + i    -> toggle scratchpad
+  Super + Shift + u   -> toggle scratchpad
+
+  Ctrl + Shift + Alt + Left  -> move by -50 0
+  Ctrl + Shift + Alt + Right -> move by 50 0
+  Ctrl + Shift + Alt + Up    -> move by 0 -50
+  Ctrl + Shift + Alt + Down  -> move by 0 50
+
+  Ctrl + Alt + Left  -> resize by -50 0
+  Ctrl + Alt + Right -> resize by 50 0
+  Ctrl + Alt + Up    -> resize by 0 -50
+  Ctrl + Alt + Down  -> resize by 0 50
+  Ctrl + Alt + h     -> resize by -10 0
+  Ctrl + Alt + l     -> resize by 10 0
+  Ctrl + Alt + k     -> resize by 0 -10
+  Ctrl + Alt + j     -> resize by 0 10
+>:!
+
+!:< workspaces:keys
+  Alt + 1..9         -> workspace 1..9
+  Alt + Shift + 1..9 -> move to workspace 1..9
+
+  Super + Left                 -> workspace left
+  Super + Right                -> workspace right
+  Ctrl + Super + Shift + Left  -> workspace left occupied
+  Ctrl + Super + Shift + Right -> workspace right occupied
+  Ctrl + Super + Left          -> move to workspace left
+  Ctrl + Super + Right         -> move to workspace right
+  Super + Alt + Left           -> move to monitor left
+  Super + Alt + Right          -> move to monitor right
+>:!
+
+!:< arranging:keys
+  Super + Space       -> toggle overview
+  Alt + Shift + l     -> layout next
+  Ctrl + Super + s    -> layout scroller
+  Ctrl + Super + i    -> layout infinite
+  Alt + comma         -> stack left
+  Alt + period        -> stack right
+  Super + Tab         -> column width next
+  Super + Shift + Tab -> column width 0.8
+  Alt + Shift + x     -> gaps 1
+  Alt + Shift + z     -> gaps -1
+  Alt + Shift + g     -> toggle gaps
+  Alt + Shift + i     -> keymap
+>:!
+
+!:< canvas:keys
+  ;; the infinite layout
+  Alt + c         -> canvas center
+  Alt + Shift + c -> canvas call window
+  Alt + z         -> canvas zoom reset
+  Alt + m         -> toggle minimap
+>:!
+
+!:< prompts:keys
+  Alt + t -> toggle prompts
+  Alt + n -> new prompt
+>:!
+
+## Mouse and touchpad
+!:< buttons:mouse
+  Alt + Left         -> drag move
+  Alt + Right        -> drag resize
+  Alt + Left + Right -> canvas pan
+  Alt + Middle       -> canvas pan
+
+  ;; without a modifier this works in the overview
+  Left -> toggle overview always
+>:!
+
+!:< wheel:scroll
+  Super + Up   -> workspace left occupied
+  Super + Down -> workspace right occupied
+  ;; two fingers pan and a pinch zooms, in any direction
+  Alt + Up     -> canvas pan
+  Alt + Up     -> canvas zoom
+>:!
+
+## Rules
+!:< placement:windows
+  app=discord                     -> workspace=3
+  app=org.pulseaudio.pavucontrol  -> float
+  title=flameshot                 -> float, fullscreen, force.maximize, overlay=off
+>:!
+
+!:< looks:windows
+  app=kitty     -> opacity.focused=0.9
+  app=dynisland -> blur=off
+>:!
+
+!:< hidden:windows
+  ;; not visible in screenshots and screen sharing
+  app=mpv             -> private
+  app=thunar          -> private, opacity.focused=0.95
+  app=org.kde.dolphin -> private, opacity.focused=0.95
+>:!
+
+!:< surfaces:layers
+  rofi          -> open=zoom, close=zoom
+  dynisland     -> blur=off
+  .*dynisland.* -> blur=off
+>:!
