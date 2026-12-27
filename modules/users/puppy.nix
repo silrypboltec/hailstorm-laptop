@@ -134,6 +134,7 @@ let
     unstable.ydotool
     brightnessctl
     playerctl
+    unstable.mousepad
     wireplumber
     grim
     slurp
