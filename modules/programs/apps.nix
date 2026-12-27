@@ -36,7 +36,7 @@
 
     spicetify = {
       enable = true;
-      theme = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system}.themes.nightlight;
+      theme = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system}.themes.dreary;
     };
 
     # dux-files = {
