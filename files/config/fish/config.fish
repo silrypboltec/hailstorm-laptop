@@ -171,36 +171,80 @@ alias torstop 'doas systemctl stop tor'
 alias radminstatus 'doas systemctl status zerotierone'
 alias zerotierstatus 'doas systemctl status zerotierone'
 alias torstatus 'doas systemctl status tor'
+alias dosa 'doas'
 alias cp 'rsync -ah --progress'
 alias clock "clock-rs --color red --hide-seconds --bold --fmt '%A, %d.%m.%Y'"
 alias guix-garbage 'guix gc'
 alias nonet 'unshare -n --map-current-user'
 alias search "nix-search-tv print | fzf --preview 'nix-search-tv preview {}' --scheme history"
-alias zathura 'devour zathura'
-alias gimp 'devour gimp'
-alias krita 'devour krita'
-alias zen 'devour zen'
-alias firefox 'devour firefox'
-alias floorp 'devour floorp'
 alias nvidia-system-monitor-qt qnvsm
-alias ardour 'devour ardour8'
 alias ml '$HOME/.scripts/modellist.sh'
 alias v 'unshare -n --map-current-user vlc --loop --repeat'
 alias haskellCompile 'ghc -o Program Main.hs'
 alias unshell '$HOME/.scripts/unshell.sh'
 
-function claude
-    command claude --channels plugin:discord@claude-plugins-official $argv
-end
-
 function ol
     command ls $argv
 end
-function ols
+function oldls
     command ls $argv
 end
 function ola
     command ls -r -A $argv
+end
+
+function ols
+    command ollama ls | awk 'NR==1 {print "NAME\tSIZE"; next} {print $1 "\t" $3$4}' | column -t
+end
+
+function olrun
+    set -lx OLLAMA_NOHISTORY 1
+    command ollama run $argv[1] --think=false --hidethinking $argv[2..]
+end
+
+function alpaca --description "Run pre-defined/saved Ollama Model"
+    set -l model_file "$HOME/.duriosmodel"
+
+    if not test -f "$model_file"
+        echo "Error: No default model found at $model_file. Run your selector script first." >&2
+        return 1
+    end
+
+    read -l model < "$model_file"
+    ollama run "$model" --think=false --hidethinking $argv
+end
+
+function ollama-pick
+    $HOME/.scripts/pick.sh
+end
+
+function s
+    command eza \
+        --icons \
+        --group-directories-first \
+        -l1 \
+        -lh \
+        -lm \
+        -lsname \
+        --no-permissions \
+        --no-user \
+        --time-style +" %H:%M 󰸘 %d.%m.%y" \
+        $argv
+end
+
+function sa
+    command eza \
+        --icons \
+        -ha \
+        --group-directories-first \
+        -l1 \
+        -lh \
+        -lm \
+        -lsname \
+        --no-permissions \
+        --no-user \
+        --time-style +" %H:%M 󰸘 %d.%m.%y" \
+        $argv
 end
 
 function g
@@ -226,8 +270,9 @@ function g
         end
     end
     if test "$argv[1]" = p
-        git push -u origin master
-        or git push -u origin main
+        git push -u origin main
+        or git push -u origin bleeding
+        or git push -u origin master
     end
 end
 
@@ -372,9 +417,20 @@ function bat
 end
 
 function mpv
-    command mpv --volume=0 \
+    command mpv \
+        --volume=0 \
         --loop-playlist=inf \
         --mute=yes \
+        $argv
+end
+
+function mpv2
+    command mpv \
+        --vo=gpu \
+        --volume=0 \
+        --mute=yes \
+        --loop-playlist=inf \
+        --gpu-context=wayland \
         $argv
 end
 
