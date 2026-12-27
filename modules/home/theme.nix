@@ -18,7 +18,7 @@ in
     targets.firefox.enable = true;
     image = pkgs.fetchurl {
       url = "https://raw.githubusercontent.com/silrypboltec/hailstorm-laptop/refs/heads/main/files/pictures/Texhnolyze01.jpg";
-      hash = "sha256-cTjyUMHIUMthaCgBITifu34b2+QavX8O8nV/kfuFC/A=";
+      hash = "sha256-5Ds0JKnPGh8BPbCUlg6efEWqjKQXqMtCsg9EcAMgfYU=";
     };
     base16Scheme = ../../files/config/stylix/schemes/base16/naitre-dark.yaml;
     opacity = {
