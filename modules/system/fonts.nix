@@ -24,5 +24,6 @@
     maple-mono.truetype
     tt2020 # typewriter font
     emacs-all-the-icons-fonts # required for Emacs all-the-icons
+    unstable.google-fonts # Provides: Google Sans Flex
   ];
 }
