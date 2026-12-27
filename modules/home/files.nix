@@ -174,6 +174,7 @@ in
       "hashdir.sh"
       "list-devices.sh"
       "naitreLayouts.sh"
+      "pick.sh"
     ]
     // link ".scripts" scripts [
       "ncdu.nix"
