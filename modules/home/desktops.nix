@@ -68,16 +68,16 @@ in
         };
         scripts = {
           exit = {
-            enable = true;
+            enable = false;
             launcher = "vicinae";
             keybind = "Alt+Shift,x";
           };
           pavucontrol = {
-            enable = true;
+            enable = false;
             keybind = "SUPER,a";
           };
           vicinaeDmenuRun = {
-            enable = true;
+            enable = false;
             keybind = "SUPER,f";
           };
         };
@@ -85,8 +85,16 @@ in
     };
   };
   services = {
-    vicinae = {
+    durios = {
       enable = true;
+      systemd = {
+        enable = true;
+        autoStart = true;
+        environment.USE_LAYER_SHELL = 1;
+      };
+    };
+    vicinae = {
+      enable = false;
       systemd = {
         enable = true;
         autoStart = true;

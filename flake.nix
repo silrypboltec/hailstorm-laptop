@@ -35,6 +35,9 @@
       # url = "github:silrypboltec/NaitreHUD";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    durios = {
+      url = "github:silrypboltec/Durios";
+    };
     dms = {
       url = "github:duxlabs-dev/dux-shell";
     };

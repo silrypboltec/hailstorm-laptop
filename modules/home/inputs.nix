@@ -4,6 +4,7 @@ inputs: [
   inputs.nixmacs.homeManagerModules.default
   inputs.nixvim.homeModules.nixvim
   inputs.vicinae.homeManagerModules.default
+  inputs.durios.homeManagerModules.default
   inputs.naitre.hmModules.naitre
   inputs.dms.homeModules.dank-material-shell
   inputs.spicetify-nix.homeManagerModules.default
