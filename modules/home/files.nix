@@ -173,6 +173,7 @@ in
       "shiftRightClick.sh"
       "hashdir.sh"
       "list-devices.sh"
+      "naitreLayouts.sh"
     ]
     // link ".scripts" scripts [
       "ncdu.nix"
