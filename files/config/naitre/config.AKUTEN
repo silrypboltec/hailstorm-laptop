@@ -11,6 +11,17 @@ A name without a dot is yours to choose. Write it as $terminal further down.
 - Browser: !:=browser=brave=:!
 - Accent color: !:=accent=#C8D184=:!
 
+## Startup Daemons
+!:< setbgifneeded:sh
+  if ! pgrep swaybg > /dev/null; then
+    swaybg -m fill -i ~/Pictures/Wallpapers/Texhnolyze01.jpg
+  fi
+>:!
+
+!:< refresh:reload
+  !:=setbgifneeded=:!
+>:!
+
 ## Other files
 Home Manager writes these, see `/etc/nixos/modules/home/desktops.nix`. The programs that
 start with NaitreHUD are in `session.conf`, the others hold the keys of the scripts:
@@ -131,7 +142,7 @@ Windows open and close with `slide`, `zoom`, `fade` or `none`. Durations are in 
 !:=animation.layer.enable=on=:!
 
 !:=animation.duration.move=500=:!
-!:=animation.duration.open=400=:!
+!:=animation.duration.open=150=:!
 !:=animation.duration.close=250=:!
 !:=animation.duration.focus=0=:!
 !:=animation.duration.workspace=350=:!
@@ -158,11 +169,11 @@ Windows open and close with `slide`, `zoom`, `fade` or `none`. Durations are in 
 !:=master.size=0.55=:!
 !:=master.count=1=:!
 
-!:=overview.tab=off=:!
+!:=overview.tab=on=:!
 !:=overview.corner=off=:!
 !:=overview.corner.size=10=:!
-!:=overview.gaps.inner=5=:!
-!:=overview.gaps.outer=30=:!
+!:=overview.gaps.inner=0=:!
+!:=overview.gaps.outer=10=:!
 
 !:=scratchpad.width=0.8=:!
 !:=scratchpad.height=0.9=:!
@@ -173,7 +184,12 @@ Windows open and close with `slide`, `zoom`, `fade` or `none`. Durations are in 
 !:< layouts:workspaces
   ;; scroller, tile, grid, monocle, deck, center_tile, right_tile, tgmix, infinite,
   ;; vertical_scroller, vertical_tile, vertical_grid, vertical_deck
-  1..7 -> layout=scroller
+  1    -> layout=scroller
+  2    -> layout=vertical_scroller
+  3..4 -> layout=scroller
+  5    -> layout=tile
+  6    -> layout=grid
+  7    -> layout=tgmix
   8    -> layout=vertical_scroller
   9    -> layout=infinite
 >:!
@@ -203,11 +219,11 @@ Windows open and close with `slide`, `zoom`, `fade` or `none`. Durations are in 
 >:!
 
 !:< launchers:keys
-  Alt + f           -> run vicinae open
+  Alt + f           -> run durios-ctl open
   Alt + Ctrl + f    -> run ~/.scripts/dmenu.sh
   Super + Ctrl + f  -> run wofi --show drun -I
-  ;; this one also toggles fake fullscreen, see windows
   Super + f         -> run wofi --show run
+  Super + Shift + f -> run systemctl --user stop durios.service
 >:!
 
 !:< shell:keys
@@ -310,7 +326,9 @@ Windows open and close with `slide`, `zoom`, `fade` or `none`. Durations are in 
   Super + Space       -> toggle overview
   Alt + Shift + l     -> layout next
   Ctrl + Super + s    -> layout scroller
+  Ctrl + Super + v    -> layout vertical_scroller
   Ctrl + Super + i    -> layout infinite
+  Ctrl + Super + l    -> run /etc/nixos/files/scripts/naitreLayouts.sh
   Alt + comma         -> stack left
   Alt + period        -> stack right
   Super + Tab         -> column width next
@@ -319,6 +337,10 @@ Windows open and close with `slide`, `zoom`, `fade` or `none`. Durations are in 
   Alt + Shift + z     -> gaps -1
   Alt + Shift + g     -> toggle gaps
   Alt + Shift + i     -> keymap
+>:!
+
+!:< dropdown:keys
+  Alt + grave -> toggle scratchpad app dropdown none mousepad
 >:!
 
 !:< canvas:keys
@@ -363,6 +385,7 @@ Windows open and close with `slide`, `zoom`, `fade` or `none`. Durations are in 
 !:< looks:windows
   app=kitty     -> opacity.focused=0.9
   app=dynisland -> blur=off
+  app=durios    -> animate=off
 >:!
 
 !:< hidden:windows
