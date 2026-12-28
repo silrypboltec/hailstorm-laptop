@@ -60,6 +60,7 @@ let
     gh
     unstable.tgpt
     unstable.claude-code
+    unstable.llama-cpp
     unstable.code-cursor
     unstable.vscode.fhs
     unstable.vscodium.fhs

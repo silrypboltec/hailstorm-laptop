@@ -14,6 +14,9 @@
     };
     package = pkgs.unstable.ollama-cpu;
   };
+  services.nextjs-ollama-llm-ui = {
+    enable = true;
+  };
   systemd.services = {
     ollama = {
       serviceConfig = {
@@ -30,6 +33,6 @@
           "/mnt/windows/Users/glenda/ollama"
         ];
       };
-    };    
+    };
   };
 }
