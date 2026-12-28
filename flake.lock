@@ -642,11 +642,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798488898,
-        "narHash": "sha256-7vES6QDTCjvS6ChOHCx7+VXgNX9n9IXJkz1Zzm3Ygd0=",
+        "lastModified": 1798490437,
+        "narHash": "sha256-39g/xghHhPYYlDkTPQFBLGT0Rdht1jgujL1sgiEM1uE=",
         "owner": "silrypboltec",
         "repo": "NixMacs",
-        "rev": "f25836cb2e13aec22f439603b5a4fe22b081f226",
+        "rev": "b750d7fb0d2090386d2731d3ba17423f26923220",
         "type": "github"
       },
       "original": {
