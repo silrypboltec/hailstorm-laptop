@@ -1,6 +1,5 @@
 ;; AKUTEN 1
 # NaitreHUD
-
 My settings for NaitreHUD. Only the `!:` parts count, everything else is a note.
 All options, actions and rules are explained in AKUTEN.md of the NaitreHUD repository.
 
@@ -22,12 +21,18 @@ A name without a dot is yours to choose. Write it as $terminal further down.
   !:=setbgifneeded=:!
 >:!
 
-## Other files
-Home Manager writes these, see `/etc/nixos/modules/home/desktops.nix`. The programs that
-start with NaitreHUD are in `session.conf`, the others hold the keys of the scripts:
-Super + a (pavucontrol), Super + f (vicinae run) and Alt + Shift + x (exit).
-
-!:.include=~/.config/naitre/session.conf, ~/.config/naitre/exit.conf.:!
+!:< exitNaitre:sh
+  pid=$(pidof naitre)
+  choice=$(printf "Yes\nNo" | durios dmenu \
+    --section-title "Exit NaitreHUD?" \
+    --no-footer \
+    --no-metadata \
+    --no-quick-look \
+    --placeholder "Exit?")
+  if [ "$choice" = "Yes" ] && [ -n "$pid" ]; then
+      kill "$pid"
+  fi
+>:!
 
 ## Environment
 !:=env.DISPLAY=:0=:!
@@ -215,12 +220,34 @@ Windows open and close with `slide`, `zoom`, `fade` or `none`. Durations are in 
   Super + Shift + Ctrl + e -> run $terminal yazi
   Super + t                -> run marker
   Super + a                -> run GSK_RENDERER=gl pavucontrol
-  Alt + Shift + r -> reload
+  Alt + Shift + r          -> reload
+  Alt + Shift + x          -> run !:=exitNaitre=:!
+>:!
+
+!:< dmenuDynamic:sh
+  kittyConfig="$HOME/.config/kitty/dank-theme.conf"
+  if [[ ! -f "$kittyConfig" ]]; then
+      notify-send "Error" "Could not find DMS Generated Kitty Theme!"
+      exit 1
+  fi
+  foreground=$(echo "$(cat $kittyConfig | grep -E "^foreground" | awk '{print $2}')")
+  background=$(echo "$(cat $kittyConfig | grep -E "^background" | awk '{print $2}')")
+  selection_foreground=$(echo "$(cat $kittyConfig | grep -E "^selection_foreground" | awk '{print $2}')")
+  selection_background=$(echo "$(cat $kittyConfig | grep -E "^selection_background" | awk '{print $2}')")
+  dmenu-wl_run \
+      --insensitive \
+      --prompt "Run:" \
+      --font-name "DejaVu Sans Mono Bold 16" \
+      --height 24 \
+      --normal-foreground "${foreground}" \
+      --normal-background "${background}99" \
+      --selected-foreground "${selection_foreground}" \
+      --selected-background "${selection_background}"
 >:!
 
 !:< launchers:keys
   Alt + f           -> run durios-ctl open
-  Alt + Ctrl + f    -> run ~/.scripts/dmenu.sh
+  Alt + Ctrl + f    -> run !:=dmenuDynamic=:!
   Super + Ctrl + f  -> run wofi --show drun -I
   Super + f         -> run wofi --show run
   Super + Shift + f -> run systemctl --user stop durios.service
@@ -234,9 +261,16 @@ Windows open and close with `slide`, `zoom`, `fade` or `none`. Durations are in 
   Super + w         -> run dms ipc call wallhavenCarousel toggle
   Super + b         -> run dms ipc bar toggle index 0
   Super + Shift + b -> run ~/Geex/files/scripts/waybar.sh
-  Alt + b           -> run island reserve
   Super + Ctrl + w  -> run ~/.scripts/old/mpvpaper.sh
   Super + d         -> run ~/.scripts/wlr-randr-laptop.sh
+>:!
+
+!:< shiftRightClick:sh
+  ydotool key 42:1; ydotool click 0xC1; ydotool key 42:0
+>:!
+
+!:< clicking:keys
+  Super + r -> run !:=shiftRightClick=:!
 >:!
 
 !:< tools:keys
@@ -245,7 +279,6 @@ Windows open and close with `slide`, `zoom`, `fade` or `none`. Durations are in 
   Alt + Shift + w -> run wayscriber -a
   Super + c       -> run hyprpicker --autocopy --format=hex --scale=10 --radius=300
   Super + k       -> run wl-kbptr
-  Super + r       -> run ~/.scripts/shiftRightClick.sh
 >:!
 
 !:< media:keys
@@ -333,14 +366,14 @@ Windows open and close with `slide`, `zoom`, `fade` or `none`. Durations are in 
   Alt + period        -> stack right
   Super + Tab         -> column width next
   Super + Shift + Tab -> column width 0.8
-  Alt + Shift + x     -> gaps 1
-  Alt + Shift + z     -> gaps -1
+  Alt + Shift + z      -> gaps 1
+  Alt + Ctrl + z      -> gaps -1
   Alt + Shift + g     -> toggle gaps
   Alt + Shift + i     -> keymap
 >:!
 
 !:< dropdown:keys
-  Alt + grave -> toggle scratchpad app dropdown none mousepad
+  Alt + grave -> toggle scratchpad app dropdown none kitty --name "Scratchpad" --class "dropdown" --title "Scratchpad" -e nixmacs-client -c -nw $HOME/.scratchpad/Notes.AKUTEN
 >:!
 
 !:< canvas:keys
