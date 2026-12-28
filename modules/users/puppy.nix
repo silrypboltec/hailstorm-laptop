@@ -182,6 +182,7 @@ let
     bmical
     eromedownloader
     shijima
+    airpods-aggregator
   ];
   bundleEmulators = with pkgs; [
     azahar
