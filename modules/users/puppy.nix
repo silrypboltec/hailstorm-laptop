@@ -22,6 +22,7 @@ let
     keepassxc
     qbittorrent
     discord
+    unstable.whatsapp-electron
     libreoffice
     unstable.markless
     zathura
