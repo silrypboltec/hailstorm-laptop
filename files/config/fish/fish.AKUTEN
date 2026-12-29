@@ -1,0 +1,689 @@
+;; AKUTEN 2
+# My fish
+The config of my shell. `fish/akuten.fish` gives it to fish, and SPEC.md describes what the blocks mean.
+
+!:=red=#B22323=:!
+!:=white=#FFFFFF=:!
+!:=grey=#999999=:!
+
+## Environment
+No greeting: !:.universal.fish_greeting=.:!
+!:.shell.unset=EMACSLOADPATH.:!
+!:.shell.path=$HOME/.npm-packages/bin.:!
+
+!:{ env =
+  NIXPKGS_ALLOW_UNFREE   -> 1
+  NIXPKGS_ALLOW_INSECURE -> 1
+  OLLAMA_MODELS          -> /mnt/AI/ollama/models
+  OLLAMA_API_KEY         -> ollama-local
+  NODE_PATH              -> $HOME/.npm-packages/lib/node_modules
+  ;; OLLAMA_CONTEXT_LENGTH -> 262144
+}:!
+
+## Colors
+!:{ global =
+  direnv_fish_mode                     -> disable_arrow
+  fish_pager_color_selected_background -> --background=$red
+  fish_pager_color_prefix              -> --foreground=$white
+  fish_pager_color_completion          -> --foreground=$white
+  fish_pager_color_description         -> --foreground=$red
+  fish_color_quote                     -> #C3636C
+  fish_color_end                       -> #ffff33
+  fish_color_error                     -> $grey
+  fish_color_autosuggestion            -> $grey
+}:!
+!:.global.fish_color_selection=#ffffff, --background=$red.:!
+
+## Prompt
+!:< fish_prompt:fish
+    if test "$TERM" = eterm-color
+        echo ' > '
+    else
+        set -l pwd_display (prompt_pwd | string replace -r '^~/?' ':')
+        set -l badges
+        set -q fish_private_mode; and set -a badges '󰣯'
+        if set -q IN_NIX_SHELL
+            set -a badges ''
+        else if set -q GUIX_ENVIRONMENT
+            set -a badges ''
+        else
+            set -a badges ''
+        end
+        fish_is_root_user; and set -a badges ''
+        set_color --bold
+        echo -n '['
+        set_color normal
+        echo -n (string join ':' -- $badges)
+        set_color --bold
+        echo -n ']['
+        set_color normal
+        echo -n "$pwd_display"
+        set_color --bold
+        echo -n ']'
+        set_color normal
+        echo -n ': '
+    end
+>:!
+
+## Keys
+Ctrl+Space starts a selection, and once more freezes it. Alt+W copies it.
+
+!:< fish_clipboard_copy:fish
+    set -l data (commandline --current-selection)
+    if test -z "$data"
+        set data (commandline)
+    end
+    if type -q wl-copy
+        printf '%s' "$data" | wl-copy </dev/null >/dev/null 2>&1 &
+        disown
+    else if type -q xclip
+        printf '%s' "$data" | xclip -selection clipboard </dev/null >/dev/null 2>&1 &
+        disown
+    else if type -q xsel
+        printf '%s' "$data" | xsel --clipboard --input </dev/null >/dev/null 2>&1 &
+        disown
+    end
+>:!
+
+!:( leave_selection()
+  alt-w  -> fish_clipboard_copy end-selection -m default repaint-mode
+  escape -> end-selection -m default repaint-mode
+):!
+
+!:< general:keys
+  ctrl-space -> -m selecting begin-selection repaint-mode
+  ctrl-w     -> backward-kill-word
+>:!
+
+!:< selecting:keys.selecting
+  left       -> backward-char
+  right      -> forward-char
+  up         -> up-or-search
+  down       -> down-or-search
+  ctrl-left  -> backward-word
+  ctrl-right -> forward-word
+  home       -> beginning-of-line
+  end        -> end-of-line
+  ctrl-space -> -m selection_frozen repaint-mode
+  !:> leave_selection() <:!
+>:!
+
+!:< frozen:keys.selection_frozen
+  ctrl-c     -> fish_clipboard_copy end-selection -m default repaint-mode
+  ctrl-space -> end-selection -m default repaint-mode
+  !:> leave_selection() <:!
+>:!
+
+# Only in a terminal
+Scripts do not need anything below.
+
+!:? $interactive
+
+!:< hooks:startup
+if type -q zoxide
+    zoxide init fish --cmd cd | source
+end
+direnv hook fish | source
+>:!
+
+## Files
+!:< files:aliases
+  l                     -> eza --icons
+  ls                    -> eza --icons
+  la                    -> eza --icons -l -r -A -T -L=1
+  ll                    -> eza --icons -a
+  tree                  -> eza --icons -T -L=1000
+  cp                    -> rsync -ah --progress
+  size                  -> du -sh
+  shreddy               -> shred -z -u -v --iterations=1
+  tarShow               -> tar tvf
+  tarUnzip              -> tar xvf
+  explorer              -> yazi
+  pistol                -> dragon-drop
+  find-duplicate-images -> findDuplicateImages
+>:!
+
+!:< ol:fish
+    command ls $argv
+>:!
+
+!:< oldls:fish
+    command ls $argv
+>:!
+
+!:< ola:fish
+    command ls -r -A $argv
+>:!
+
+!:< s:fish
+    command eza \
+        --icons \
+        --group-directories-first \
+        -l1 \
+        -lh \
+        -lm \
+        -lsname \
+        --no-permissions \
+        --no-user \
+        --time-style +" %H:%M 󰸘 %d.%m.%y" \
+        $argv
+>:!
+
+!:< sa:fish
+    command eza \
+        --icons \
+        -ha \
+        --group-directories-first \
+        -l1 \
+        -lh \
+        -lm \
+        -lsname \
+        --no-permissions \
+        --no-user \
+        --time-style +" %H:%M 󰸘 %d.%m.%y" \
+        $argv
+>:!
+
+!:< lsfind:fish
+    find . -name $argv
+>:!
+
+!:< findstring:fish
+    grep -rni -- "$argv" *
+>:!
+
+!:< findDuplicateImages:fish
+    findimagedupes -R -- . $argv
+>:!
+
+!:< echoout:fish
+    cat -- $argv[1]
+>:!
+
+!:< edit:fish
+    set -l file (fzf)
+    test -n "$file"; or return
+    emacs -nw $file
+>:!
+
+!:< move:fish
+    command mv $argv &
+    set -l pid $last_pid
+    progress -mp $pid
+    wait $pid
+>:!
+
+!:< trash:fish
+    set -l file $argv[1]
+    set -l dir $HOME/.local/share/Trash/files
+    mkdir -p $dir
+    mv $file $dir
+    echo "Moved $file to Trash."
+>:!
+
+!:< backup:fish
+    if not set -q argv[1]
+        echo "Usage: backup <File>"
+        return 1
+    end
+    set -l stamp (date +%Y%m%d_%H%M%S)
+    command cp -r -- $argv[1] "$argv[1].$stamp.backup"
+>:!
+
+!:< touch:fish
+    command touch $argv
+    for arg in $argv
+        if string match -q -- '*.sh' $arg; and test -f $arg
+            chmod a+x -- $arg
+        end
+    end
+>:!
+
+!:< tarZip:fish
+    echo 'Arg1: Archive.tar.gz, Arg2: Full Path of the Folder'
+    tar -czvf $argv
+>:!
+
+!:< zipCreate:fish
+    echo 'Arg1: Archive.zip, Arg2: Folder/'
+    zip -r $argv
+>:!
+
+!:< encryptmount:fish
+    echo "encryptmount /mnt/Encrypted /mnt/Decrypted"
+    encfs $argv[1] $argv[2]
+>:!
+
+!:< encryptunmount:fish
+    echo "encryptunmount /mnt/Decrypted"
+    fusermount -u $argv[1]
+>:!
+
+!:< bat:fish
+    command bat --style full --theme=TwoDark --pager=less --paging=auto --wrap=auto $argv
+>:!
+
+!:< batsimple:fish
+    command bat --style=plain --decorations=always --color=always --theme=base16 --pager=less --paging=auto --wrap=auto $argv
+>:!
+
+!:< c:fish
+    if set -q argv[1]; and string match -q -- 'd*' $argv[1]
+        builtin cd (string replace -r -- '^d' '' $argv[1])
+    else
+        echo "Usage: c d<directory>"
+    end
+>:!
+
+## Nix and Guix
+!:< nix:aliases
+  home-rebuild    -> home-manager switch --flake /etc/nixos#puppy
+  home-garbage    -> home-manager expire-generations '-1 days'
+  rebuild-unsafe  -> doas nixos-rebuild switch --option sandbox false --flake /etc/nixos#snowflake
+  garbage         -> doas nix-collect-garbage -d
+  ns              -> cached-nix-shell --run fish --keep NIXPKGS_ALLOW_UNFREE --keep NIXPKGS_ALLOW_INSECURE
+  ns2             -> nix-shell --run fish
+  nss             -> nix-search
+  no              -> manix
+  nix-options     -> manix
+  nixbuild        -> echo 'Did you mean `buildnix`?'
+  repair          -> doas nix-store --verify --repair
+  nix-generations -> doas nix-env -p /nix/var/nix/profiles/system --list-generations
+  search          -> nix-search-tv print | fzf --preview 'nix-search-tv preview {}' --scheme history
+  unshell         -> $HOME/.scripts/unshell.sh
+  guix-garbage    -> guix gc
+>:!
+
+!:< rebuild:fish
+    if test $(hostname) = "hailstorm"
+        doas nixos-rebuild switch --flake '/etc/nixos#hailstorm' --no-update-lock-file $argv
+    else
+        doas nixos-rebuild switch --flake '/etc/nixos#snowflake' $argv 2>| grep -vE \
+            '^evaluation warning|Please migrate to the new structured attribute set format|See the module documentation for examples|The old string format will be removed|This will soon not be possible' >&2
+        return $pipestatus[1]
+    end
+>:!
+
+!:< nis:fish
+    nix-search --details --max-results 3 --search "$argv"
+>:!
+
+!:< generations:fish
+    echo -e 'NixOS Generations:\n'
+    and doas nix-env --list-generations --profile /nix/var/nix/profiles/system
+    and echo -e '\nHome-Manager Generations:\n'
+    and command ls -l ~/.local/state/nix/profiles/ | grep home-manager
+>:!
+
+!:< home-generations:fish
+    command ls -l ~/.local/state/nix/profiles/ | grep home-manager $argv
+>:!
+
+!:< nixgens:fish
+    echo "NixOS Generations:"
+    doas nix-env --list-generations --profile /nix/var/nix/profiles/system
+    echo "Home-Manager Generations:"
+    home-manager generations
+    echo
+>:!
+
+!:< clean:fish
+    doas nix-store --gc
+    doas nix-collect-garbage -d
+    nix store optimise
+>:!
+
+!:< guix:fish
+    if test "$USER" != root; and functions -q fenv
+        for profile in \
+            $HOME/.config/guix/current \
+            $HOME/.guix-profile \
+            /var/guix/profiles/per-user/puppy/guix-profile
+            if test -f $profile/etc/profile
+                fenv "GUIX_PROFILE='$profile'; . '$profile/etc/profile'" 2>/dev/null
+            end
+        end
+    end
+    command guix $argv
+>:!
+
+!:< guix-update:fish
+    guix pull
+    and guix package --upgrade
+    and guix gc $argv
+>:!
+
+## System
+!:{ services =
+  radmin   -> zerotierone
+  zerotier -> zerotierone
+  tor      -> tor
+}:!
+!:.actions=start, stop, status.:!
+
+!:< services:aliases
+  !:@ name, unit in services
+    !:@ action in actions
+      $name$action -> doas systemctl $action $unit
+    @:!
+  @:!
+>:!
+
+!:< system:aliases
+  ctl                        -> systemctl
+  ctluu                      -> systemctl --user
+  dosa                       -> doas
+  htop                       -> btm --theme nord
+  iftop                      -> bandwhich
+  forcekill                  -> kill -9
+  forcekillname              -> pkill -KILL -x
+  nonet                      -> unshare -n --map-current-user
+  xdg-desktop-portal-restart -> restartXdgDesktopPortal
+  mullvad-manager            -> ~/.scripts/mvmg.sh
+  nvidia-system-monitor-qt   -> qnvsm
+  picom-no-frame-pacing      -> picom --backend glx --no-frame-pacing
+  gamingmode                 -> gamemoderun mangohud
+  gamingmodeDevour           -> devour gamemoderun mangohud
+  cleanflatpak               -> flatpak uninstall --unused
+  fpak-run                   -> flatpak run --share=network --socket=fallback-x11 --socket=x11 --nosocket=wayland
+  fpak-install               -> flatpak install --user
+>:!
+
+!:< restartXdgDesktopPortal:fish
+    pkill -f xdg-desktop-portal
+    systemctl --user restart xdg-desktop-portal
+    systemctl --user restart xdg-desktop-portal-gnome
+>:!
+
+!:< networkStatus:fish
+    echo -e "\n -> Current Main Route:"
+    ip route get 1.1.1.1
+    echo -e "\n -> Default IP Route:"
+    ip route show default
+    echo -e "\n -> NetworkManager Active Devices:"
+    nmcli connection show --active
+    echo -e "\n -> Network-Capable Devices:"
+    ip a | grep -E "UP|MULTICAST" | sed '/LOOPBACK/d' | sed '/virbr/d' | awk '{print $2}' | sed 's/://g'
+>:!
+
+!:< ports:fish
+    doas ss -tulnp | awk '
+        NR==1 {print; next}
+        {printf "%-5s %-20s %-30s %-30s %s\n", $1, $5, $6, $7, $9}'
+>:!
+
+!:< ipinfo:fish
+    curl ipinfo.io | jq .
+>:!
+
+!:< serve:fish
+    set -l port 8000
+    if set -q argv[1]
+        set port $argv[1]
+    end
+    nix-shell -p python3 --run "python3 -m http.server $port"
+>:!
+
+!:< distro:fish
+    cat /etc/*-release | grep 'PRETTY_NAME' | cut -c 13- | sed 's/"//g'
+>:!
+
+## Editors and code
+!:< code:aliases
+  e              -> nixmacs -nw
+  vim            -> nixmacs -nw
+  gc             -> git clone
+  ripgrep        -> rg
+  haskellCompile -> ghc -o Program Main.hs
+>:!
+
+!:< ec:fish
+    if test $(command -v nixmacs-client)
+        command nixmacs-client -c -nw $argv
+        for arg in $argv
+            if string match -q -- '*.sh' $arg; and test -f $arg
+                chmod a+x -- $arg
+            end
+        end
+    else
+        command guix shell emacs-pgtk -- emacsclient -c -nw $argv
+        for arg in $argv
+            if string match -q -- '*.sh' $arg; and test -f $arg
+                chmod a+x -- $arg
+            end
+        end
+    end
+>:!
+
+!:< tmpmacs:fish
+    tmux new-session -f /etc/nixos/files/config/tmux/user.conf \
+        -D \
+        -s "Temporary" \
+        'TERM=xterm-old nixmacs-client -c -nw -q --eval "(load-file \"\/etc\/nixos\/files\/scripts\/temporary.el\")"' \
+        $argv
+>:!
+
+!:< g:fish
+    if test "$argv[1]" = s
+        git status
+        git remote -v
+        echo "$(git branch --list)"
+    end
+    if test "$argv[1]" = c
+        if test "$argv[2]"
+            git clone "$argv[2]"
+        end
+    end
+    if test "$argv[1]" = aa
+        git add .
+    end
+    if test "$argv[1]" = co
+        read -P "() commit: " value
+        if test -z "$value"
+            echo "() Error: No commit message provided."
+        else
+            git commit -m "$value"
+        end
+    end
+    if test "$argv[1]" = p
+        git push -u origin main
+        or git push -u origin bleeding
+        or git push -u origin master
+    end
+>:!
+
+!:< cargorun:fish
+    env RUSTFLAGS='-Awarnings' cargo run $argv
+>:!
+
+## Models
+!:< models:aliases
+  ask -> $HOME/.scripts/askai.sh
+  ml  -> $HOME/.scripts/modellist.sh
+>:!
+
+!:< ols:fish
+    command ollama ls | awk 'NR==1 {print "NAME\tSIZE"; next} {print $1 "\t" $3$4}' | column -t
+>:!
+
+!:< olrun:fish
+    set -lx OLLAMA_NOHISTORY 1
+    command ollama run $argv[1] --think=false --hidethinking $argv[2..]
+>:!
+
+!:< alpaca:fish
+    set -l model_file "$HOME/.duriosmodel"
+
+    if not test -f "$model_file"
+        echo "Error: No default model found at $model_file. Run your selector script first." >&2
+        return 1
+    end
+
+    read -l model < "$model_file"
+    ollama run "$model" --think=false --hidethinking $argv
+>:!
+
+!:< ollama-pick:fish
+    $HOME/.scripts/pick.sh
+>:!
+
+!:< ollamaExtra:fish
+    env OLLAMA_MODELS=/extra/DotOllamaModels ollama serve
+>:!
+
+!:< oser:fish
+    env OLLAMA_MODELS=/mnt/AI/ollama/models OLLAMA_CONTEXT_LENGTH=81920 OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 ollama serve $argv
+>:!
+!:=describe.alpaca=Run pre-defined/saved Ollama Model=:!
+
+## Pictures, videos and music
+!:< media:aliases
+  chafa       -> $HOME/.scripts/imagePreviewInTheTerminal.sh
+  img         -> chafa
+  kitten-img  -> kitten icat --use-window-size 380,380,380,380
+  i           -> viewnior
+  wp          -> feh --bg-fill
+  animescript -> $HOME/.scripts/animescript.sh
+  v           -> unshare -n --map-current-user vlc --loop --repeat
+>:!
+
+!:< mp4:fish
+    yt-dlp -f "bv*+ba/best" --quiet --progress --merge-output-format mp4 --user-agent "Mozilla/5.0" --retries 20 -o "%(title)s.%(ext)s" --cookies-from-browser firefox $argv
+>:!
+
+!:< mp41:fish
+    yt-dlp -f "bv*+ba/best" --quiet --progress --merge-output-format mp4 --user-agent "Mozilla/5.0" --retries 20 -o "%(title)s.%(ext)s" --cookies-from-browser firefox $argv
+>:!
+
+!:< mp42:fish
+    yt-dlp -S vcodec:h264,res,acodec:aac -o "%(title)s.%(ext)s" $argv
+>:!
+
+!:< mp43:fish
+    yt-dlp --quiet --progress -f 'bestvideo+bestaudio' -o '%(title)s.%(ext)s' $argv
+>:!
+
+!:< mp44:fish
+    yt-dlp -f "bv*+ba/best" --quiet --progress --merge-output-format mp4 --user-agent "Mozilla/5.0" --retries 20 -o "%(title)s.%(ext)s" $argv
+>:!
+
+!:< mpv:fish
+    command mpv \
+        --volume=0 \
+        --loop-playlist=inf \
+        --mute=yes \
+        $argv
+>:!
+
+!:< mpv2:fish
+    command mpv \
+        --vo=gpu \
+        --volume=0 \
+        --mute=yes \
+        --loop-playlist=inf \
+        --gpu-context=wayland \
+        $argv
+>:!
+
+!:< mp3:fish
+    set -l input_conf (mktemp)
+    printf '%s\n' 'UP add volume 5' 'DOWN add volume -5'  > $input_conf
+
+    command mpv --input-conf=$input_conf \
+        --no-config \
+        --volume=25 \
+        --force-window=no \
+        --loop-playlist=inf \
+        --audio-display=no \
+        --no-video $argv
+
+    set -l status_code $status
+    rm -f $input_conf
+    return $status_code
+>:!
+
+!:< feh:fish
+    command feh --geometry --ignore-aspect --recursive --auto-zoom --zoom fill --scale-down --slideshow-delay '-1' --font 'SourceCode Pro for Powerline' --image-bg '#000000' --auto-reload $argv
+>:!
+
+!:< pqiv:fish
+    command pqiv \
+        --action='toggle_scale_mode(5)' \
+        --bind-key='p { goto_file_relative(-1) }' \
+        --bind-key='n { goto_file_relative(1) }' \
+        --bind-key='r { rotate_right() }' \
+        --bind-key='l { toggle_slideshow() }' \
+        --slideshow-interval=1 \
+        --hide-info-box \
+        --background-pattern=black \
+        --end-of-files-action=wrap-no-reshuffle \
+        $argv
+>:!
+
+!:< pic:fish
+    timg $argv --center '--title=%b' --grid=4 -p k
+>:!
+
+!:< compressMp4To10MB:fish
+    ffmpeg -i $argv -b:v 1000k -c:a aac -b:a 128k resultingVideoCompressed.mp4
+>:!
+
+## System information
+!:< fetches:aliases
+  hf           -> hyfetch
+  pf           -> pridefetch -f trans --width 11
+  mf           -> microfetch
+  ff           -> fastfetch
+  ffl          -> fastfetch --logo-type kitty --logo
+  pef          -> pfetch
+  of           -> onefetch
+  grokfetch    -> fastfetch --logo-width 40 --logo-height 20 --logo-padding-left 0 --logo-padding-right 0 --logo ~/.config/fastfetch/images/grokfetch.png
+  lsbOsRelease -> lsb_release -sd
+>:!
+
+!:< fetch:fish
+    echo -e 'mf => Microfetch\npf => Pridefetch\nhf => Hyfetch\nff => Fastfetch\npef => Pfetch\nof => OneFetch'
+>:!
+
+!:< gf:fish
+    fastfetch --pipe false --logo Guix $argv | sed 's/NixOS 25.11 (Xantusia)/Guix System/g'
+>:!
+
+## Languages
+!:( translator(name, from, to)
+!:< !:$name$:!:fish
+    trans !:$from$:!:!:$to$:! "$argv"
+>:!
+):!
+!:> translator(deToSv, de, sv) <:!
+!:> translator(enToSv, en, sv) <:!
+!:> translator(svToDe, sv, de) <:!
+!:> translator(svToEn, sv, en) <:!
+
+!:< translate:fish
+    trans -brief :en $argv
+>:!
+
+## Everything else
+!:< other:aliases
+  q          -> exit
+  cls        -> clear
+  fireswitch -> nix-shell -p firefox --run 'firefox -no-remote -ProfileManager'
+  bible      -> kjv
+  poke       -> pokeget --hide-name
+  weather    -> curl wttr.in/Berlin
+  wetter     -> curl wttr.in/Berlin
+  analogcity -> ssh lowlife@45.79.250.220
+  cake       -> flatpak run com.cakewallet.cake_wallet
+  clock      -> clock-rs --color red --hide-seconds --bold --fmt '%A, %d.%m.%Y'
+>:!
+
+!:< wineosu:fish
+    env WINEPREFIX=$HOME/.wine-osu wine64 $argv
+>:!
+
+!:< winethirtytwo:fish
+    env WINEPREFIX=$HOME/.wine-thirtytwo wine $argv
+>:!
+
+?:!
