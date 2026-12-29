@@ -30,11 +30,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798578504,
-        "narHash": "sha256-V/ubmM6QLfMlejAG4aDAFxf5Uh81KPXYBDHmoJ1TjKE=",
+        "lastModified": 1798583075,
+        "narHash": "sha256-W/TPz40BQ6YbJjHUQNGijgq6DnCRzrMNPoxDwqS5cUc=",
         "owner": "silrypboltec",
         "repo": "AKUTEN",
-        "rev": "698c59933978add974ad795fad0428ddfd8fb92b",
+        "rev": "2669c69c497832bc9c6e66fa7c5b9187d33cae3c",
         "type": "github"
       },
       "original": {
