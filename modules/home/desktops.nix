@@ -2,6 +2,9 @@
 {
   wayland.windowManager.naitre = {
     enable = true;
+    extraPackages = [
+      inputs.draugr.packages.${pkgs.stdenv.hostPlatform.system}.draugr
+    ];
     startup = [
       "nixmacs-wayland --fg-daemon"
       "wl-paste --watch cliphist store"
