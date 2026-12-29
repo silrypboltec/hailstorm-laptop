@@ -23,6 +23,26 @@
         "type": "github"
       }
     },
+    "akuma": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798578504,
+        "narHash": "sha256-V/ubmM6QLfMlejAG4aDAFxf5Uh81KPXYBDHmoJ1TjKE=",
+        "owner": "silrypboltec",
+        "repo": "AKUTEN",
+        "rev": "698c59933978add974ad795fad0428ddfd8fb92b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "silrypboltec",
+        "repo": "AKUTEN",
+        "type": "github"
+      }
+    },
     "astal": {
       "inputs": {
         "nixpkgs": [
@@ -939,6 +959,7 @@
     "root": {
       "inputs": {
         "ags": "ags",
+        "akuma": "akuma",
         "astal": "astal",
         "dgop": "dgop",
         "dms": "dms",
