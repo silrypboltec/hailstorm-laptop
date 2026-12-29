@@ -35,6 +35,10 @@
       # url = "github:silrypboltec/NaitreHUD";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    akuma = {
+      url = "github:silrypboltec/AKUTEN";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     draugr = {
       url = "github:silrypboltec/Draugr";
     };

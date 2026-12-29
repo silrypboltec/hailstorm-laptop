@@ -17,6 +17,14 @@ in
     PAGER = "less";
     TERMINAL = "kitty";
   };
+  environment.pathsToLink = [
+    "/share/nvim"
+    "/share/gtksourceview-5"
+    "/share/org.kde.syntax-highlighting"
+    "/share/vscode"
+    "/share/bat"
+    "/share/kitty"
+  ];
   environment.systemPackages = [
     emacs-wayland
     emacs-x11

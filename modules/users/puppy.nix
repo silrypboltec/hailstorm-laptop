@@ -48,6 +48,7 @@ let
     unstable.electron
     unstable.bun
     unstable.nodejs
+    unstable.eask-cli
     pnpm
     glib
     uv
@@ -173,6 +174,7 @@ let
     prismlauncher
   ];
   bundleJonabron = with inputs.jonabron.packages.${pkgs.stdenv.hostPlatform.system}; [
+    inputs.akuma.packages.${pkgs.stdenv.hostPlatform.system}.default
     grok-bot
     sovbus
     wallhaven-carousel
@@ -180,7 +182,6 @@ let
     lookinglass
     walletinfo
     urbit-sigil
-    akuma
     bmical
     eromedownloader
     shijima
